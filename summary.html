@@ -1,42 +1,361 @@
 ﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tổng kết | Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng kết — Trần Ngọc Yến</title>
+  <meta name="description" content="Tổng kết hành trình học tập, kiến thức và kỹ năng số, thách thức đã xử lý và định hướng áp dụng sau môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo của Trần Ngọc Yến (MSSV 25032852).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css?v=20261225L">
+  <style>
+    /* Milestone 5 — Conclusion */
+    .summary-hero { padding-block: clamp(var(--space-8), 10vw, var(--space-10)) var(--space-8); }
+    .summary-hero__title { margin-block: var(--space-5) var(--space-4); }
+    .summary-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-6); }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-block-start: var(--space-6);
+    }
+    .journey__step {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding: var(--inset);
+      background: var(--color-secondary);
+      color: var(--color-text-on-dark);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+    }
+    .journey__code {
+      font-size: var(--fs-meta);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-on-dark-muted);
+    }
+    .journey__title {
+      font-family: var(--serif);
+      font-size: var(--fs-h3);
+      line-height: 1.25;
+    }
+    .journey__title a { color: inherit; text-decoration: none; }
+    .journey__title a:hover, .journey__title a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    .journey__text { margin: 0; font-size: var(--fs-small); line-height: 1.6; color: var(--color-text-on-dark-muted); }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(var(--space-5), 4vw, var(--space-8));
+      align-items: start;
+    }
+    .reflection-quote {
+      margin: 0;
+      padding: var(--inset);
+      background: var(--color-secondary);
+      color: var(--color-text-on-dark);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      line-height: 1.5;
+    }
+    .reflection-quote__note {
+      display: block;
+      margin-block-start: var(--space-4);
+      font-family: var(--sans);
+      font-size: var(--fs-meta);
+      letter-spacing: 0.04em;
+      color: var(--color-text-on-dark-muted);
+    }
+    .reflection-body { max-inline-size: 68ch; }
+    .reflection-body p { margin-block: 0 var(--space-4); line-height: 1.75; }
+    .reflection-body p:last-child { margin-block-end: 0; }
+
+    .outcome-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-block-start: var(--space-6);
+    }
+    .outcome-card {
+      padding: var(--inset);
+      background: var(--color-secondary);
+      color: var(--color-text-on-dark);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+    }
+    .outcome-card__kicker {
+      font-size: var(--fs-meta);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--color-text-on-dark-muted);
+    }
+    .outcome-card h3 { margin-block: var(--space-2) var(--space-3); font-family: var(--serif); font-size: var(--fs-h3); }
+    .outcome-card p { margin: 0; font-size: var(--fs-small); line-height: 1.65; color: var(--color-text-on-dark-muted); }
+    .outcome-card a { color: var(--color-text-on-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+    .challenge-list { margin-block-start: var(--space-6); display: grid; gap: var(--space-4); }
+    .challenge {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-5);
+      padding: var(--inset);
+      background: var(--color-surface-raised);
+      border-radius: var(--radius-md);
+    }
+    .challenge h3 { margin: 0; font-family: var(--serif); font-size: var(--fs-h3); }
+    .challenge__kicker {
+      display: block;
+      margin-block-end: var(--space-2);
+      font-size: var(--fs-meta);
+      letter-spacing: 0.02em;
+      color: var(--color-text-muted);
+    }
+    .challenge p { margin: 0; font-size: var(--fs-small); line-height: 1.65; color: var(--color-text-muted); }
+
+    .closing-plate { max-inline-size: 72ch; }
+    .closing-plate h2 { margin-block-start: 0; }
+    .closing-plate p { line-height: 1.8; }
+
+    @media (max-width: 900px) {
+      .journey, .outcome-list { grid-template-columns: minmax(0, 1fr); }
+      .reflection-grid, .challenge { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="index.html">Portfolio</a>
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+
+  <header class="site-header" data-subpage>
+    <div class="container site-header__inner">
+      <div class="site-header__start">
+        <a class="nav-back" href="index.html" aria-label="Quay về Giới thiệu" title="Quay về Giới thiệu"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Giới thiệu</span></a>
+        <a class="site-brand" href="index.html"><span>Trần Ngọc Yến</span><span class="site-brand__id">25032852</span></a>
+      </div>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="site-nav__link" href="index.html">Giới thiệu</a>
+        <div class="nav-dropdown">
+          <button class="site-nav__link nav-dropdown__trigger" type="button" aria-expanded="false" aria-controls="nav-dropdown-list">Dự án <svg class="nav-dropdown__chevron" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <div class="nav-dropdown__menu" id="nav-dropdown-list">
+            <a href="projects.html">Tổng quan sáu bản in</a>
+            <span class="nav-dropdown__sep" aria-hidden="true"></span>
+            <a href="bai1.html"><i style="--dot:var(--pass-blue)"></i>Bài 1 · Thiết bị ngoại vi</a>
+            <a href="bai2.html"><i style="--dot:var(--pass-rose)"></i>Bài 2 · Khai thác dữ liệu</a>
+            <a href="bai3.html"><i style="--dot:var(--pass-amber)"></i>Bài 3 · Viết prompt</a>
+            <a href="bai4.html"><i style="--dot:var(--pass-violet)"></i>Bài 4 · Hợp tác trực tuyến</a>
+            <a href="bai5.html"><i style="--dot:var(--pass-moss)"></i>Bài 5 · Nội dung với AI</a>
+            <a href="bai6.html"><i style="--dot:var(--pass-clay)"></i>Bài 6 · Liêm chính học thuật</a>
+          </div>
+        </div>
+        <a class="site-nav__link" href="summary.html" aria-current="page">Tổng kết</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    </div>
+    <div class="container nav-panel" id="nav-panel" hidden>
       <a href="index.html">Giới thiệu</a>
-      <a href="projects.html">Dự án</a>
-      <a href="summary.html">Tổng kết</a>
-    </nav>
+      <a href="projects.html">Tổng quan Dự án</a>
+      <a href="bai1.html">Bài 1 · Thiết bị ngoại vi</a>
+      <a href="bai2.html">Bài 2 · Khai thác dữ liệu</a>
+      <a href="bai3.html">Bài 3 · Viết prompt</a>
+      <a href="bai4.html">Bài 4 · Hợp tác trực tuyến</a>
+      <a href="bai5.html">Bài 5 · Nội dung với AI</a>
+      <a href="bai6.html">Bài 6 · Liêm chính học thuật</a>
+      <a href="summary.html" aria-current="page">Tổng kết</a>
+    </div>
   </header>
+  <div id="page-veil" aria-hidden="true"></div>
 
-  <main class="container">
-    <h1>Tổng kết &amp; Cảm nhận</h1>
-
-    <section>
-      <h2>Kiến thức và kỹ năng đã học được</h2>
-      <p>Viết về các kỹ năng nổi bật: quản lý tệp, tìm kiếm học thuật, viết prompt, hợp tác trực tuyến, sáng tạo nội dung và sử dụng AI có trách nhiệm.</p>
+  <main id="main">
+    <!-- 1. Mở đầu -->
+    <section class="section section--dark summary-hero" aria-labelledby="summary-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="index.html">Giới thiệu</a>
+          <span aria-hidden="true">/</span>
+          <span>Tổng kết</span>
+        </nav>
+        <h1 class="summary-hero__title" id="summary-title">Sau sáu bản in</h1>
+        <p class="lead muted-on-dark">Từ một thư mục thao tác đến một bộ nguyên tắc khi dùng AI: hành trình số của một sinh viên Văn học được kể lại bằng chính sáu báo cáo học tập.</p>
+        <div class="summary-hero__actions">
+          <a class="btn btn-ink" href="projects.html">Xem lại sáu bài</a>
+          <a class="btn btn-outline" href="index.html">Về Giới thiệu</a>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Điểm tâm đắc nhất</h2>
-      <p>...</p>
+    <!-- 2. Learning journey -->
+    <section class="section section--paper" aria-labelledby="journey-title">
+      <div class="container">
+        <h2 id="journey-title">Hành trình học tập</h2>
+        <p class="lead muted-on-paper" style="margin-block-start: var(--space-3);">Sáu bài tập nối thành một chuỗi năng lực: tổ chức dữ liệu, đánh giá thông tin, hướng dẫn AI, làm việc nhóm, sáng tạo nội dung và chịu trách nhiệm với sản phẩm của mình.</p>
+        <div class="journey reveal">
+          <article class="journey__step" style="--step-pass: var(--pass-blue);">
+            <span class="journey__code">01 · Bài 1</span>
+            <h3 class="journey__title"><a href="bai1.html">Tổ chức dữ liệu</a></h3>
+            <p class="journey__text">Dựng cấu trúc <code>thuchanh_TranNgocYen</code>, phân biệt sao chép, di chuyển và xóa mềm / xóa vĩnh viễn trên File Explorer.</p>
+          </article>
+          <article class="journey__step" style="--step-pass: var(--pass-rose);">
+            <span class="journey__code">02 · Bài 2</span>
+            <h3 class="journey__title"><a href="bai2.html">Đánh giá thông tin</a></h3>
+            <p class="journey__text">Chấm mười nguồn về cái chết trong văn học bằng năm tiêu chí, trước khi quyết định nguồn nào đáng trích dẫn.</p>
+          </article>
+          <article class="journey__step" style="--step-pass: var(--pass-amber);">
+            <span class="journey__code">03 · Bài 3</span>
+            <h3 class="journey__title"><a href="bai3.html">Hướng dẫn AI</a></h3>
+            <p class="journey__text">Đối chiếu ba cấp độ prompt trên cùng ba tác vụ để thấy ràng buộc và kiểm chứng quan trọng thế nào.</p>
+          </article>
+          <article class="journey__step" style="--step-pass: var(--pass-violet);">
+            <span class="journey__code">04 · Bài 4</span>
+            <h3 class="journey__title"><a href="bai4.html">Làm việc nhóm</a></h3>
+            <p class="journey__text">Điều phối một tuần với Trello, Docs, Drive và Chat; giữ tiến độ, nội dung và tệp tin cùng một nhịp.</p>
+          </article>
+          <article class="journey__step" style="--step-pass: var(--pass-moss);">
+            <span class="journey__code">05 · Bài 5</span>
+            <h3 class="journey__title"><a href="bai5.html">Sáng tạo nội dung</a></h3>
+            <p class="journey__text">Viết bài giới thiệu số hóa hoa văn thổ cẩm H’Mông với AI, đồng thời giữ giới hạn xin phép và trích nguồn.</p>
+          </article>
+          <article class="journey__step" style="--step-pass: var(--pass-clay);">
+            <span class="journey__code">06 · Bài 6</span>
+            <h3 class="journey__title"><a href="bai6.html">Dùng AI có trách nhiệm</a></h3>
+            <p class="journey__text">Đối chiếu ba lớp chính sách, ghi nhật ký prompt và rút sáu nguyên tắc cá nhân trước khi nộp bài.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Thách thức và bài học kinh nghiệm</h2>
-      <p>...</p>
+    <!-- 3. Điểm tâm đắc & cảm nhận cá nhân -->
+    <section class="section section--dark" aria-labelledby="reflection-title">
+      <div class="container">
+        <h2 id="reflection-title">Điểm tâm đắc</h2>
+        <div class="reflection-grid reveal" style="margin-block-start: var(--space-6);">
+          <blockquote class="reflection-quote">
+            AI có thể viết nhanh, nhưng người đọc vẫn phải là người quyết định cái gì đúng, cái gì nên bỏ.
+            <span class="reflection-quote__note">Từ đối chiếu Bài 3 &amp; Bài 6</span>
+          </blockquote>
+          <div class="reflection-body prose">
+            <p>Lúc đầu mình nghĩ công nghệ số là chuyện của những người làm với code, còn mình chỉ quen đọc văn bản và ghi chép tay. Đi qua sáu bài, mình mới thấy kỹ năng số bắt đầu từ chính thói quen sắp xếp: đặt tên một tệp cho rõ, chọn một nguồn đáng tin, viết lại một câu hỏi cho AI thật kỹ trước khi tin vào câu trả lời.</p>
+            <p>Điều làm mình tâm đắc nhất là <a href="bai3.html" style="color: var(--color-text-on-dark); text-decoration: underline; text-underline-offset: 3px;">Bài 3</a> và <a href="bai6.html" style="color: var(--color-text-on-dark); text-decoration: underline; text-underline-offset: 3px;">Bài 6</a>: prompt đúng mục tiêu, có ràng buộc và có cơ chế kiểm chứng luôn cho đầu ra đáng tin hơn một câu hỏi dài nhưng thiếu định hướng; còn khi đã dùng AI, người học vẫn phải là người chịu trách nhiệm phần cuối. Với mình, giữ được giọng viết riêng và sự cẩn trọng khi trích dẫn quan trọng không kém việc biết dùng công cụ.</p>
+            <p>Sau này mình muốn tiếp tục dùng cái nền tảng này để lưu trữ tư liệu văn học, ghi chép sách đã đọc và những chủ đề về hoa hay văn hóa bản địa, theo cách vừa gọn gàng vừa có cảm giác của riêng mình.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Kiến thức và kỹ năng gained -->
+    <section class="section section--dark" aria-labelledby="skills-gained-title">
+      <div class="container">
+        <h2 id="skills-gained-title">Kiến thức và kỹ năng đã học</h2>
+        <p class="muted-on-dark" style="margin-block-start: var(--space-3);">Mỗi năng lực dưới đây được rút trực tiếp từ sản phẩm và báo cáo của sáu bài tập.</p>
+        <div class="outcome-list reveal">
+          <article class="outcome-card" style="--item-pass: var(--pass-blue);">
+            <span class="outcome-card__kicker">Tổ chức &amp; lưu trữ</span>
+            <h3>Quản lý tệp và thư mục</h3>
+            <p>Phân biệt thao tác sao chép, di chuyển, xóa mềm và xóa vĩnh viễn; dựng cấu trúc lưu trữ rõ ràng ở <a href="bai1.html">Bài 1</a> và áp dụng quy tắc đặt tên <code>TenNoiDung_PhienBan_Ngay</code> ở <a href="bai4.html">Bài 4</a>.</p>
+          </article>
+          <article class="outcome-card" style="--item-pass: var(--pass-rose);">
+            <span class="outcome-card__kicker">Đọc &amp; phản biện nguồn</span>
+            <h3>Tìm kiếm và đánh giá học thuật</h3>
+            <p>Dùng năm tiêu chí (tác giả, nguồn xuất bản, phương pháp, trích dẫn, cập nhật) để chấm và xếp hạng mười nguồn trong <a href="bai2.html">Bài 2</a>, thay vì tin vào tiêu đề hay đường dẫn.</p>
+          </article>
+          <article class="outcome-card" style="--item-pass: var(--pass-amber);">
+            <span class="outcome-card__kicker">Đối thoại với AI</span>
+            <h3>Viết prompt có kiểm chứng</h3>
+            <p>Rút mười nguyên tắc từ phép thử ba cấp độ × ba tác vụ ở <a href="bai3.html">Bài 3</a>: nêu rõ mục tiêu, bối cảnh, vai trò, ràng buộc, cấu trúc đầu ra và kiểm soát hallucination.</p>
+          </article>
+          <article class="outcome-card" style="--item-pass: var(--pass-violet);">
+            <span class="outcome-card__kicker">Cộng tác số</span>
+            <h3>Điều phối bốn công cụ trực tuyến</h3>
+            <p>Phối hợp Trello, Google Docs, Drive và Chat trong <a href="bai4.html">Bài 4</a>: từ bảng tiến độ, bình luận và lịch sử phiên bản đến phân quyền tệp và liên kết thủ công bằng đường dẫn.</p>
+          </article>
+          <article class="outcome-card" style="--item-pass: var(--pass-moss);">
+            <span class="outcome-card__kicker">Sáng tạo có giới hạn</span>
+            <h3>Làm nội dung số với AI</h3>
+            <p>Trong <a href="bai5.html">Bài 5</a>, dùng ba cửa sổ AI để xây bài viết về số hóa hoa văn thổ cẩm H’Mông, đồng thời giữ nguyên yêu cầu xin phép, ghi nguồn và không tự suy diễn ý nghĩa hoa văn.</p>
+          </article>
+          <article class="outcome-card" style="--item-pass: var(--pass-clay);">
+            <span class="outcome-card__kicker">Liêm chính học thuật</span>
+            <h3>Sáu nguyên tắc khi dùng AI</h3>
+            <p>Từ đối chiếu chính sách và nhật ký bốn prompt ở <a href="bai6.html">Bài 6</a>: đọc luật chơi trước, tư duy trước AI sau, không tin nguồn do mô hình đưa, công bố minh bạch, bảo vệ dữ liệu và chịu trách nhiệm phần cuối.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Thách thức & cách xử lý -->
+    <section class="section section--paper" aria-labelledby="challenge-title">
+      <div class="container">
+        <h2 id="challenge-title">Thách thức và bài học kinh nghiệm</h2>
+        <p class="muted-on-paper" style="margin-block-start: var(--space-3);">Những khó khăn được ghi lại trực tiếp trong báo cáo Bài 4 và Bài 6, cùng cách xử lý đã áp dụng.</p>
+        <div class="challenge-list reveal">
+          <article class="challenge">
+            <div>
+              <span class="challenge__kicker">Bài 4 · Điều phối nhóm</span>
+              <h3>Tiến độ không đồng đều</h3>
+            </div>
+            <p>Theo dõi khối công việc bằng năm danh sách Trello (Backlog, To do, In progress, Review, Done), gắn deadline và checklist để thấy chỗ nào đang chờ thay vì chỉ nhắc miệng.</p>
+          </article>
+          <article class="challenge">
+            <div>
+              <span class="challenge__kicker">Bài 4 · Tệp tin</span>
+              <h3>Nội dung phân tán, lưu sai chỗ</h3>
+            </div>
+            <p>Gom tài liệu về một cây thư mục chung trên Drive với quy tắc <code>TenNoiDung_PhienBan_Ngay</code>, phân quyền rõ ràng và liên kết từ thẻ Trello tới đúng tệp; chấp nhận liên kết thủ công thay vì gọi là đồng bộ tự động.</p>
+          </article>
+          <article class="challenge">
+            <div>
+              <span class="challenge__kicker">Bài 6 · Chính sách</span>
+              <h3>Đối chiếu chính sách không có một quy chế thống nhất</h3>
+            </div>
+            <p>Không gộp quy định của từng đơn vị thành "quy chế ĐHQGHN"; giữ khung ba lớp (quốc gia · đơn vị thành viên · đối sánh ngoài), bỏ khẳng định chưa có căn cứ và ghi rõ ngưỡng đi qua báo cáo thứ cấp.</p>
+          </article>
+          <article class="challenge">
+            <div>
+              <span class="challenge__kicker">Bài 3 &amp; Bài 5 · Giới hạn của AI</span>
+              <h3>Đầu ra trông đẹp nhưng chưa đúng yêu cầu</h3>
+            </div>
+            <p>Prompt nâng cao có nguồn chưa nhất quán và tự đánh giá vượt bằng chứng; Firefly vẫn sinh chữ dù prompt cấm. Vì thế mọi đầu ra đều được đọc lại, đối chiếu và ghi rõ giới hạn thay vì dán nguyên vào báo cáo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Định hướng áp dụng -->
+    <section class="section section--soft" aria-labelledby="future-title">
+      <div class="container">
+        <div class="paper-plate closing-plate reveal">
+          <h2 id="future-title">Áp dụng về sau</h2>
+          <p>Nền tảng của môn học này không nằm ở một công cụ cụ thể, mà ở thói quen làm việc: đặt tên tệp có nghĩa, kiểm tra nguồn trước khi trích dẫn, viết câu hỏi rõ ràng trước khi giao cho AI và công bố minh bạch phần được hỗ trợ.</p>
+          <p>Với nền tảng Văn học, mình giữ năng lực đọc, viết và phản biện làm gốc, dùng công cụ số để mở rộng cách kể chuyện và lưu trữ tri thức văn hóa. Trang Portfolio này chính là nơi đầu tiên mình thử áp dụng điều đó: gọn gàng, có lớp lang, và vẫn mang giọng của riêng mình.</p>
+          <div class="summary-hero__actions">
+            <a class="btn btn-ink" href="projects.html">Xem sáu bản in</a>
+            <a class="btn btn-ink" href="assets/docs/Bai6_tranngocyen-25032852-bao_cao_bt4_su_dung_ai_co_trach_nhiem.pdf" target="_blank" rel="noopener">Đọc báo cáo Bài 6</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© Trần Ngọc Yên · Portfolio Nhập môn Công nghệ số</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__name">Trần Ngọc Yến</p>
+          <p>MSSV 25032852 · K70 Văn học B</p>
+        </div>
+        <nav class="site-footer__links" aria-label="Điều hướng chân trang">
+          <a href="index.html">Giới thiệu</a>
+          <a href="projects.html">Dự án</a>
+          <a href="summary.html" aria-current="page">Tổng kết</a>
+          <a href="https://github.com/Tran-Ngoc-Yen/Portfolio_NhapMonCongNgheSo" target="_blank" rel="noopener">Kho mã nguồn</a>
+        </nav>
+      </div>
+      <p class="site-footer__note">Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo · Nội dung biên tập từ sáu báo cáo gốc của sinh viên.</p>
+    </div>
   </footer>
+<script src="app.js?v=20261225f" defer></script>
 </body>
 </html>
