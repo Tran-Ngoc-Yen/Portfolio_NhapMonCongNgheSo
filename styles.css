@@ -290,6 +290,7 @@ table { border-collapse: collapse; }
   justify-content: space-between;
   gap: var(--space-5);
   min-block-size: var(--nav-h);
+  padding-inline-start: calc(var(--gutter) + 48px);
 }
 .site-header__start {
   display: flex;
@@ -308,7 +309,7 @@ table { border-collapse: collapse; }
 }
 .nav-back {
   position: absolute;
-  inset-inline-start: var(--gutter);
+  inset-inline-start: calc(var(--gutter) - 48px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -321,15 +322,23 @@ table { border-collapse: collapse; }
   font-size: var(--fs-meta);
   font-weight: 500;
   color: var(--color-text-on-dark);
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   background: var(--color-primary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    visibility var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
-.nav-back svg { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
 .nav-back:hover { background: var(--color-secondary); border-color: var(--color-text-on-dark-muted); }
 .nav-back:hover svg { transform: translateX(-2px); }
+.nav-back.is-enabled { opacity: 1; visibility: visible; pointer-events: auto; }
+.nav-back svg { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
 .nav-back span { display: none; }
-/* Brand stays anchored to the same x on every page; subpages only reserve space for the arrow */
-.site-header[data-subpage] .site-brand { margin-inline-start: calc(36px + var(--space-4)); }
+/* Brand sits at the same x on every page — the back arrow never pushes it */
+.site-brand { margin-inline-start: 0; }
 .site-brand__id {
   font-family: var(--sans);
   font-size: var(--fs-meta);

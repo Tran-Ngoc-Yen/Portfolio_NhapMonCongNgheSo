@@ -69,6 +69,7 @@
 
       event.preventDefault();
       directions.set(url.href, 'forward');
+      try { history.replaceState({ fromPortfolio: true }, '', window.location.href); } catch (e) {}
       veil.classList.remove('is-opening');
       veil.classList.add('is-active', 'is-closing');
       window.setTimeout(function () {
@@ -93,6 +94,32 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
     revealItems.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ---------- Back arrow visibility (no brand shift) ---------- */
+  const backBtn = document.querySelector('.nav-back');
+  if (backBtn) {
+    const enableBack = () => backBtn.classList.add('is-enabled');
+    const disableBack = () => backBtn.classList.remove('is-enabled');
+    // Enabled when there is history to go back to within this site
+    if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+      enableBack();
+    } else {
+      disableBack();
+    }
+    // Also enable when arriving via our curtain navigation
+    window.addEventListener('pageshow', function () {
+      const state = history.state;
+      if (state && state.fromPortfolio) enableBack();
+    });
+    backBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      if (history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+        history.back();
+      } else {
+        window.location.href = backBtn.getAttribute('href');
+      }
+    });
   }
 
   /* ---------- Hover/focus dropdown + mobile navigation ---------- */
