@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    Moonlit Screenprint — Foundation / Design System v1
    Trần Ngọc Yến · Digital Portfolio
    Static HTML/CSS/Vanilla JS · GitHub Pages
@@ -285,18 +285,14 @@ table { border-collapse: collapse; }
   border-bottom: 1px solid var(--rule-dark);
 }
 .site-header__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
   min-block-size: var(--nav-h);
-  padding-inline-start: calc(var(--gutter) + 80px);
 }
-.site-header__start {
-  display: flex;
-  align-items: center;
-  min-inline-size: 0;
-}
+.site-header__start { display: flex; align-items: center; min-inline-size: 0; }
 .site-brand {
   display: inline-flex;
   align-items: baseline;
@@ -307,9 +303,11 @@ table { border-collapse: collapse; }
   color: var(--color-text-on-dark);
   white-space: nowrap;
 }
-.nav-back {
+.site-header[data-subpage] .nav-back {
   position: absolute;
-  inset-inline-start: calc(var(--gutter) + 36px);
+  inset-inline-start: calc(var(--gutter) - 44px);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -332,13 +330,12 @@ table { border-collapse: collapse; }
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out);
 }
-.nav-back:hover { background: var(--color-secondary); border-color: var(--color-text-on-dark-muted); }
-.nav-back:hover svg { transform: translateX(-2px); }
-.nav-back.is-enabled { opacity: 1; visibility: visible; pointer-events: auto; }
-.nav-back svg { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
-.nav-back span { display: none; }
-/* Brand sits at the same x on every page — the back arrow never pushes it */
-.site-brand { margin-inline-start: 0; }
+.site-header[data-subpage] .nav-back:hover { background: var(--color-secondary); border-color: var(--color-text-on-dark-muted); }
+.site-header[data-subpage] .nav-back:hover svg { transform: translateX(-2px); }
+.site-header[data-subpage] .nav-back.is-enabled { opacity: 1; visibility: visible; pointer-events: auto; }
+.site-header[data-subpage] .nav-back svg { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+.site-header[data-subpage] .nav-back span { display: none; }
+
 .site-brand__id {
   font-family: var(--sans);
   font-size: var(--fs-meta);
@@ -610,7 +607,7 @@ dialog::backdrop { background: rgba(10, 8, 14, 0.82); }
 @media (max-width: 767px) {
   .site-nav { display: none; }
   .nav-toggle { display: inline-flex; }
-  .nav-back span { display: none; }
+  .site-header[data-subpage] .nav-back span { display: none; }
   .site-header__start { gap: var(--space-3); }
   .nav-dropdown__menu { display: none; }
   .nav-panel {
