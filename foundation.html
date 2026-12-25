@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi" data-page="foundation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nền tảng · Trần Ngọc Yến</title>
+  <meta name="description" content="Kiểm tra nền tảng thiết kế Moonlit Screenprint cho Portfolio của Trần Ngọc Yến.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <span>Trần Ngọc Yến</span>
+        <span class="site-brand__id">25032852</span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="site-nav__link" href="index.html" aria-current="page">Giới thiệu</a>
+        <a class="site-nav__link" href="projects.html">Dự án</a>
+        <a class="site-nav__link" href="summary.html">Tổng kết</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    </div>
+    <div class="container nav-panel" id="nav-panel" hidden>
+      <a href="index.html" aria-current="page">Giới thiệu</a>
+      <a href="projects.html">Dự án</a>
+      <a href="summary.html">Tổng kết</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section section--dark">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn"><span>Milestone 1 · Foundation</span></nav>
+        <h1 style="margin-block: var(--space-5);">Nền tảng Moonlit Screenprint</h1>
+        <p class="lead muted-on-dark">Kiểm tra font, màu, khoảng cách, điều hướng, nút, tấm giấy và trạng thái chờ trước khi triển khai các trang nội dung.</p>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-3); margin-block-start: var(--space-6);">
+          <a class="btn btn-ink" href="projects.html">Xem sáu bài</a>
+          <a class="btn btn-outline" href="DESIGN.md">Đọc Design System</a>
+          <a class="btn btn-text" href="summary.html">Tổng kết</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <h2>Tấm giấy &amp; sáu sắc mực</h2>
+        <p class="muted-on-paper" style="margin-block-start: var(--space-3);">Mỗi bài tập có một sắc mực riêng, dùng cho gáy và gạch dưới, không tô nền toàn trang.</p>
+        <div class="grid-12" style="margin-block-start: var(--space-6); gap: var(--space-4);">
+          <div class="paper-plate" style="grid-column: span 4; border-left: 4px solid var(--pass-blue);"><h3>Bài 1 · Xanh bạc</h3><p class="muted-on-paper">Tổ chức dữ liệu</p></div>
+          <div class="paper-plate" style="grid-column: span 4; border-left: 4px solid var(--pass-rose);"><h3>Bài 2 · Hồng rượu</h3><p class="muted-on-paper">Phản biện nguồn</p></div>
+          <div class="paper-plate" style="grid-column: span 4; border-left: 4px solid var(--pass-amber);"><h3>Bài 3 · Hổ phách</h3><p class="muted-on-paper">Thử nghiệm prompt</p></div>
+          <div class="paper-plate paper-plate--deep" style="grid-column: span 4; border-left: 4px solid var(--pass-violet);"><h3>Bài 4 · Tím mờ</h3><p class="muted-on-paper">Điều phối nhóm</p></div>
+          <div class="paper-plate paper-plate--deep" style="grid-column: span 4; border-left: 4px solid var(--pass-moss);"><h3>Bài 5 · Rêu khô</h3><p class="muted-on-paper">Số hóa thổ cẩm</p></div>
+          <div class="paper-plate paper-plate--raised" style="grid-column: span 4; border-left: 4px solid var(--pass-clay);"><h3>Bài 6 · Đất son</h3><p class="muted-on-paper">Liêm chính học thuật</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container editorial reveal">
+        <div>
+          <h2>Trạng thái chờ có nhãn</h2>
+          <p class="muted-on-dark" style="margin-block-start: var(--space-3);">Chỉ dùng khi thiếu dữ liệu hoặc ảnh thật. Không dùng <code>&lt;img src=""&gt;</code>.</p>
+        </div>
+        <figure class="slot-empty">
+          <p>Khung dành cho ảnh chụp kết quả tìm kiếm và toán tử nâng cao của Bài 2.</p>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__name">Trần Ngọc Yến</p>
+          <p>MSSV 25032852 · K70 Văn học B</p>
+        </div>
+        <nav class="site-footer__links" aria-label="Điều hướng chân trang">
+          <a href="index.html">Giới thiệu</a>
+          <a href="projects.html">Dự án</a>
+          <a href="summary.html">Tổng kết</a>
+          <a href="https://github.com/Tran-Ngoc-Yen/Portfolio_NhapMonCongNgheSo" target="_blank" rel="noopener">Kho mã nguồn</a>
+        </nav>
+      </div>
+      <p class="site-footer__note">Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo · Nội dung biên tập từ sáu báo cáo gốc của sinh viên.</p>
+    </div>
+  </footer>
+
+  <div id="page-veil" aria-hidden="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

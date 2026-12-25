@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi" data-page="bai5">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 5 · Sáng tạo nội dung với AI — Trần Ngọc Yến</title>
+  <meta name="description" content="Bài 5: số hóa hoa văn thổ cẩm người H'Mông với Claude, AI Chat và Adobe Firefly; bài viết tổng hợp, đối chiếu ba công cụ và giới hạn đạo đức.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --page-pass: var(--pass-moss); }
+    .site-nav__link[aria-current="page"]::after { background: var(--page-pass); }
+    .detail-hero { padding-block: clamp(var(--space-7), 8vw, var(--space-9)) var(--space-7); }
+    .detail-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-6); }
+    .stages { list-style: none; counter-reset: stage; margin-block-start: var(--space-5); border-top: 1px solid var(--color-border-on-paper); }
+    .stages li { counter-increment: stage; display: grid; grid-template-columns: 3ch 1fr; gap: var(--space-4); padding-block: var(--space-5); border-bottom: 1px solid var(--color-border-on-paper); font-size: var(--fs-small); }
+    .stages li::before { content: counter(stage) '.'; font-family: var(--serif); color: var(--color-text-muted); }
+    .stages li > div > p { max-inline-size: 54ch; }
+    .section--soft > div.container > p.meta.muted-on-dark { max-inline-size: 56ch; }
+    .stages h3 { font-size: var(--fs-h4); margin-block-end: var(--space-3); }
+    .stages p + p { margin-block-start: var(--space-3); }
+    .stages figure { margin-block-start: var(--space-4); padding: var(--space-3); background: var(--color-surface-deep); border-top: 3px solid var(--page-pass); }
+    .stages img { inline-size: 100%; block-size: auto; cursor: zoom-in; }
+    .stages figcaption { margin-block-start: var(--space-3); font-size: var(--fs-meta); color: var(--color-text-muted); }
+    .compare-table { inline-size: 100%; margin-block-start: var(--space-5); font-size: var(--fs-small); }
+    .compare-table caption { text-align: left; font-size: var(--fs-meta); color: var(--color-text-muted); padding-block-end: var(--space-3); }
+    .compare-table th, .compare-table td { padding: var(--space-3) var(--space-3); border-bottom: 1px solid var(--color-border-on-paper); text-align: left; vertical-align: top; }
+    .compare-table th { font-size: var(--fs-meta); font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+    .source-list { list-style: none; margin-block-start: var(--space-4); border-top: 1px solid var(--rule-light); }
+    .source-list li { padding-block: var(--space-3); border-bottom: 1px solid var(--rule-light); font-size: var(--fs-small); }
+    .source-list a { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 4px; }
+    .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-6); border-top: 1px solid var(--rule-dark); font-size: var(--fs-small); }
+    .pager a { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__start">
+        <a class="nav-back" href="projects.html" aria-label="Quay về Dự án" title="Quay về Dự án"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Dự án</span></a>
+        <a class="site-brand" href="index.html"><span>Trần Ngọc Yến</span><span class="site-brand__id">25032852</span></a>
+      </div>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="site-nav__link" href="index.html">Giới thiệu</a>
+        <div class="nav-dropdown">
+          <button class="site-nav__link nav-dropdown__trigger" type="button" aria-expanded="false" aria-controls="nav-dropdown-list" aria-current="page">Dự án <svg class="nav-dropdown__chevron" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <div class="nav-dropdown__menu" id="nav-dropdown-list">
+            <a href="projects.html">Tổng quan sáu bản in</a>
+            <span class="nav-dropdown__sep" aria-hidden="true"></span>
+            <a href="bai1.html"><i style="--dot:var(--pass-blue)"></i>Bài 1 · Thiết bị ngoại vi</a>
+            <a href="bai2.html"><i style="--dot:var(--pass-rose)"></i>Bài 2 · Khai thác dữ liệu</a>
+            <a href="bai3.html"><i style="--dot:var(--pass-amber)"></i>Bài 3 · Viết prompt</a>
+            <a href="bai4.html"><i style="--dot:var(--pass-violet)"></i>Bài 4 · Hợp tác trực tuyến</a>
+            <a href="bai5.html" aria-current="page"><i style="--dot:var(--pass-moss)"></i>Bài 5 · Nội dung với AI</a>
+            <a href="bai6.html"><i style="--dot:var(--pass-clay)"></i>Bài 6 · Liêm chính học thuật</a>
+          </div>
+        </div>
+        <a class="site-nav__link" href="summary.html">Tổng kết</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    </div>
+    <div class="container nav-panel" id="nav-panel" hidden>
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html">Tổng quan Dự án</a>
+      <a href="bai1.html">Bài 1 · Thiết bị ngoại vi</a>
+      <a href="bai2.html">Bài 2 · Khai thác dữ liệu</a>
+      <a href="bai3.html">Bài 3 · Viết prompt</a>
+      <a href="bai4.html">Bài 4 · Hợp tác trực tuyến</a>
+      <a href="bai5.html" aria-current="page">Bài 5 · Nội dung với AI</a>
+      <a href="bai6.html">Bài 6 · Liêm chính học thuật</a>
+      <a href="summary.html">Tổng kết</a>
+    </div>
+  </header>
+
+  <div id="page-veil" aria-hidden="true"></div>
+
+
+  <main id="main">
+    <section class="section section--dark detail-hero" aria-labelledby="bai5-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn"><a href="projects.html">Dự án</a><span aria-hidden="true">/</span><span>Bài 5 · Mục 5.4</span></nav>
+        <h1 id="bai5-title" style="margin-block: var(--space-5) var(--space-4);">Sáng tạo nội dung với AI</h1>
+        <p class="lead muted-on-dark">Dự án số hóa hoa văn thổ cẩm của người H’Mông theo hướng có trách nhiệm: ba giao diện AI, một bài viết tổng hợp, và sự phân biệt rõ giữa minh họa tạo sinh với tư liệu hiện vật thật.</p>
+        <div class="detail-hero__actions">
+          <a class="btn btn-ink" href="#qua-trinh">Xem ba giao diện</a>
+          <a class="btn btn-outline" href="assets/docs/Bai5_tran-ngoc-yen-25032852.pdf" target="_blank" rel="noopener">Mở báo cáo · 2 trang</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="bai5-goal">
+      <div class="container editorial">
+        <div><h2 id="bai5-goal">Mục tiêu và phạm vi</h2></div>
+        <div class="prose">
+          <p><strong>Mục tiêu:</strong> Xây dựng bài viết giới thiệu việc số hóa tư liệu dệt theo hướng có trách nhiệm, dành cho người học tìm hiểu về hoa văn thổ cẩm của người H’Mông; kết hợp văn bản hướng dẫn, ý tưởng minh họa và một hình tạo bằng AI.</p>
+          <p><strong>Phạm vi trung thực:</strong> Đây là nội dung số. Các ảnh minh chứng không cho thấy hoạt động khảo sát hay chụp một hiện vật ngoài thực địa; hình tạo sinh không phải ảnh tư liệu hiện vật thật.</p>
+          <p><strong>Yêu cầu đặt ra cho AI:</strong> Nêu giới hạn, gợi ý nguồn kiểm chứng, và không tự đặt tên hay ý nghĩa cho hoa văn khi chưa có người am hiểu xác nhận.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" style="padding-top: var(--space-7);" id="qua-trinh" aria-labelledby="bai5-stages">
+      <div class="container">
+        <h2 id="bai5-stages">Ba giao diện AI · năm ảnh gốc</h2>
+        <ol class="stages">
+          <li>
+            <div>
+              <h3>Claude · Quy trình chuẩn bị và xin phép</h3>
+              <p>Dùng để giải thích những việc cần chuẩn bị, cách chụp ảnh, lưu trữ và xin phép cộng đồng. Kết quả nhấn mạnh xác định mục đích sử dụng, trao đổi với người liên quan và không suy đoán khi thông tin chưa xác nhận.</p>
+              <p class="muted-on-paper">Hạn chế: câu trả lời cần kiểm chứng và không thay thế trao đổi với cộng đồng.</p>
+              <figure><img src="assets/bai5/image1.png" width="1920" height="1080" loading="lazy" alt="Hình 1: Câu lệnh và phần trả lời của Claude về quy trình số hóa hoa văn" data-full="assets/bai5/image1.png" data-caption="Hình 1 · Claude — quy trình số hóa hoa văn"><figcaption>Hình 1 · Câu lệnh và phần trả lời của Claude về quy trình số hóa hoa văn.</figcaption></figure>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>AI Chat (chat-box.ai) · Mô tả cảnh minh họa</h3>
+              <p>Yêu cầu hình minh họa giáo dục với máy ảnh, thước đo, sổ ghi chép và mảnh vải trơn. Kết quả quan sát được là bản mô tả bằng chữ về bối cảnh và vật dụng, chưa phải ảnh. Giao diện không xác định rõ mô hình, nên không có cơ sở khẳng định đây là kết quả của DALL·E.</p>
+              <p class="muted-on-paper">Cần kiểm tra lại chi tiết mô tả "có thể có hoa văn trừu tượng" vì yêu cầu ban đầu nói đến vải trơn.</p>
+              <figure><img src="assets/bai5/image2.png" width="1920" height="1020" loading="lazy" alt="Hình 2: AI Chat hiển thị câu lệnh và mô tả bằng chữ cho hình minh họa dự kiến" data-full="assets/bai5/image2.png" data-caption="Hình 2 · AI Chat — mô tả bằng chữ"><figcaption>Hình 2 · AI Chat hiển thị câu lệnh và mô tả bằng chữ cho hình minh họa dự kiến.</figcaption></figure>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Adobe Firefly · Hình minh họa lưu trữ tư liệu số</h3>
+              <p>Yêu cầu hình minh họa phẳng gồm máy ảnh, thư mục, ổ lưu trữ và biểu tượng bảo vệ dữ liệu trên nền sáng. Màn hình ghi mô hình được chọn là Gemini 3.1 — thông tin về mô hình chạy trên giao diện Firefly, không phải bằng chứng đã dùng mô hình Firefly của Adobe.</p>
+              <p class="muted-on-paper">Hình chứa chữ như "HDD", "PDF" và "JPEG" dù prompt yêu cầu không chữ.</p>
+              <figure><img src="assets/bai5/image3.png" width="1920" height="1020" loading="lazy" alt="Hình 3: Adobe Firefly hiển thị prompt, hình minh họa và mô hình Gemini 3.1" data-full="assets/bai5/image3.png" data-caption="Hình 3 · Adobe Firefly — hình minh họa và mô hình Gemini 3.1"><figcaption>Hình 3 · Adobe Firefly hiển thị prompt, hình minh họa và mô hình Gemini 3.1.</figcaption></figure>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Tổng hợp · Từ ba kết quả thành một bài viết</h3>
+              <p>Gửi Claude yêu cầu "từ 3 kết quả này, hãy tạo một bài viết về dự án". Tệp bài viết được tạo với các mục về Claude, mô tả hình ảnh, Adobe Firefly và trách nhiệm của người thực hiện.</p>
+              <p class="muted-on-paper">Ảnh không thể hiện một infographic hoàn chỉnh hay quá trình chỉnh sửa thủ công riêng của sinh viên.</p>
+              <figure><img src="assets/bai5/image4.png" width="1920" height="1080" loading="lazy" alt="Hình 4: Yêu cầu Claude tổng hợp ba kết quả và tệp bài viết được tạo" data-full="assets/bai5/image4.png" data-caption="Hình 4 · Claude — yêu cầu tổng hợp ba kết quả"><figcaption>Hình 4 · Yêu cầu Claude tổng hợp ba kết quả và tệp bài viết được tạo.</figcaption></figure>
+              <figure><img src="assets/bai5/image5.png" width="1920" height="1080" loading="lazy" alt="Hình 5: Phần xem trước bài viết dự án được tạo từ ba kết quả" data-full="assets/bai5/image5.png" data-caption="Hình 5 · Xem trước bài viết dự án"><figcaption>Hình 5 · Phần xem trước bài viết dự án được tạo từ ba kết quả.</figcaption></figure>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="bai5-article">
+      <div class="container editorial">
+        <div><h2 id="bai5-article">Nội dung cốt lõi của bài viết tổng hợp</h2></div>
+        <div class="prose">
+          <p>Trước khi ghi nhận cần xác định mục đích, liên hệ người liên quan và xin phép rõ ràng; khi được phép, chụp tổng thể và chi tiết, giữ ảnh gốc, ghi nguồn và điều kiện sử dụng; sau đó tạo bản sao và giới hạn quyền truy cập.</p>
+          <p>Cho phép chụp không tự động cho phép đăng mạng hay sử dụng thương mại. Những tên gọi và ý nghĩa chưa được người am hiểu xác nhận không được tự suy diễn.</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="table-scroll paper-plate">
+          <table class="compare-table">
+            <caption>Đối chiếu ba giao diện theo báo cáo gốc</caption>
+            <thead><tr><th scope="col">Giao diện</th><th scope="col">Kết quả quan sát được</th><th scope="col">Giới hạn cần lưu ý</th></tr></thead>
+            <tbody>
+              <tr><td>Claude</td><td>Văn bản khá đầy đủ, có cấu trúc, tập hợp bước kỹ thuật lẫn lưu ý đạo đức.</td><td>Cần kiểm chứng; không thay thế trao đổi với cộng đồng.</td></tr>
+              <tr><td>AI Chat</td><td>Mô tả cảnh hữu ích cho phác thảo.</td><td>Chỉ có văn bản, chưa có ảnh đầu ra để đánh giá thị giác; chi tiết hoa văn trừu tượng cần kiểm tra lại.</td></tr>
+              <tr><td>Adobe Firefly</td><td>Hình trực quan dễ liên hệ với lưu trữ và bảo vệ dữ liệu.</td><td>Chứa chữ "HDD", "PDF", "JPEG" dù prompt cấm chữ; mô hình ghi là Gemini 3.1, không chứng minh dùng Firefly của Adobe.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta muted-on-dark" style="margin-block-start: var(--space-4);">Từ năm ảnh có thể ghi nhận ba giao diện được sử dụng, nhưng không đủ thông tin để xác nhận ba mô hình AI khác nhau hay chứng minh đã dùng DALL·E; cũng không thể so sánh trực tiếp chất lượng hình ảnh giữa AI Chat và Firefly.</p>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="bai5-ethics">
+      <div class="container editorial">
+        <div><h2 id="bai5-ethics">Đạo đức, vai trò người thực hiện và nguồn định hướng</h2></div>
+        <div class="prose">
+          <p>AI hỗ trợ tạo bản nháp và hình minh họa nhanh, nhưng người thực hiện vẫn cần lựa chọn thông tin, kiểm tra kết quả, tôn trọng quyền riêng tư và sự đồng ý. Hình tạo sinh không phải ảnh tư liệu hiện vật thật; cần thận trọng với quyền tác giả và việc phổ biến tri thức văn hóa. Bản hướng dẫn chung không thay thế thỏa thuận cụ thể với cộng đồng.</p>
+          <p>Các ảnh gốc chưa thể hiện các phiên bản trung gian độc lập hay quá trình chỉnh sửa cá nhân chi tiết.</p>
+          <p><strong>Nguồn định hướng kiểm chứng</strong> (điểm bắt đầu tra cứu, không thay thế ý kiến người am hiểu tại địa phương):</p>
+        </div>
+      </div>
+      <div class="container">
+        <ul class="source-list">
+          <li><a href="https://vme.org.vn/" target="_blank" rel="noopener">Bảo tàng Dân tộc học Việt Nam</a> — vme.org.vn</li>
+          <li><a href="https://ich.unesco.org/" target="_blank" rel="noopener">UNESCO về di sản văn hóa phi vật thể</a> — ich.unesco.org</li>
+          <li><a href="https://www.wipo.int/tk/en/" target="_blank" rel="noopener">WIPO về tri thức truyền thống</a> — wipo.int/tk/en/</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Điều hướng bài tập">
+        <a href="bai4.html">← Bài trước: Công cụ hợp tác trực tuyến</a>
+        <a href="bai6.html">Bài tiếp theo: Sử dụng AI có trách nhiệm →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><p class="site-footer__name">Trần Ngọc Yến</p><p>MSSV 25032852 · K70 Văn học B</p></div>
+        <nav class="site-footer__links" aria-label="Điều hướng chân trang">
+          <a href="index.html">Giới thiệu</a><a href="projects.html">Dự án</a><a href="summary.html">Tổng kết</a>
+          <a href="https://github.com/Tran-Ngoc-Yen/Portfolio_NhapMonCongNgheSo" target="_blank" rel="noopener">Kho mã nguồn</a>
+        </nav>
+      </div>
+      <p class="site-footer__note">Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo · Nội dung biên tập từ sáu báo cáo gốc của sinh viên.</p>
+    </div>
+  </footer>
+<dialog id="lightbox" aria-label="Xem ảnh minh chứng phóng to">
+    <div class="lb-bar">
+      <span id="lb-count" class="meta muted-on-dark"></span>
+      <div class="lb-actions">
+        <button type="button" class="btn btn-outline" id="lb-prev" aria-label="Ảnh trước">←</button>
+        <button type="button" class="btn btn-outline" id="lb-next" aria-label="Ảnh tiếp">→</button>
+        <button type="button" class="btn btn-outline" id="lb-close" aria-label="Đóng ảnh">Đóng</button>
+      </div>
+    </div>
+    <img id="lb-img" alt="">
+    <p id="lb-caption" class="meta muted-on-dark"></p>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

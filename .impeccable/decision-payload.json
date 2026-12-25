@@ -1,0 +1,65 @@
+{
+  "title": "Pick a look for your portfolio",
+  "question": "The roll assigned a Riso-print world. Since you asked for a light gothic feel, choose the direction to build.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Riso Ink Press",
+      "kicker": "THE ROLL",
+      "lineage": "risograph spot-ink printing",
+      "thesis": "Two ink layers drift a hair out of register over toothy paper, like a zine printed at midnight.",
+      "palette": ["#17131d", "#e7dfd1", "#c83d6b", "#5d4a86"],
+      "materials": ["spot ink misregistration", "halftone paper grain"],
+      "viewport": "A dark, tightly set title with a plum-and-rose ink offset over warm paper; six printed assignment leaves below.",
+      "risk": "Reads as print craft rather than overt gothic unless the ink palette stays dark and moody.",
+      "raised": [
+        {
+          "from": "challenger-screenprint",
+          "raise": "The paper curtain becomes a real layered surface: translating between pages shifts the ink passes like pulling a screenprint."
+        }
+      ]
+    },
+    {
+      "id": "challenger-screenprint",
+      "kind": "challenger",
+      "catalogId": "ink-pigment-printmaking-screenprint-transparent-overlap",
+      "label": "Moonlit Screenprint",
+      "verdict": "competitive",
+      "lineage": "layered screenprint on mulberry paper",
+      "thesis": "Translucent ink passes overlap like moonlight on paper, with a slight drift that reveals each layer.",
+      "palette": ["#12101a", "#ece5d8", "#6c7fa6", "#b04a52", "#d8a05a"],
+      "materials": ["translucent screenprint", "mulberry-paper curtains"],
+      "viewport": "A moonlit title carried by overlapping ink passes; the six assignments open as separate registered layers.",
+      "case": "Stronger gothic atmosphere and a natural page-transition mechanism; gives up some of the Riso world's punchy misregister.",
+      "risk": "Needs disciplined contrast so the overlapping inks never muddy body text.",
+      "hero": "https://impeccable.style/worlds/cards/ink-pigment-printmaking-screenprint-transparent-overlap-hero.webp"
+    },
+    {
+      "id": "challenger-segment",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-seven-segment-alarm-clock",
+      "label": "3AM Display",
+      "verdict": "declined",
+      "lineage": "bedside seven-segment clock",
+      "thesis": "Four glowing digits on a matte near-black panel, like reading your portfolio at three in the morning.",
+      "palette": ["#0d0b10", "#b53b46", "#e8d7d1"],
+      "materials": ["lit segments", "ghost cells"],
+      "case": "Atmosphere fits late-night gothic, but a rigid digit mask fights a long-form rubric portfolio.",
+      "kept": "Deliberate dark register and a restrained single accent.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "A clean, conventional portfolio grid, executed carefully.",
+    "palette": ["#ffffff", "#1e293b", "#0369a1"],
+    "materials": ["clean grid", "subtle shadow"],
+    "viewport": "Header, hero, and a tidy list of six assignment cards.",
+    "risk": "Indistinguishable from every other student portfolio."
+  },
+  "steer": true
+}

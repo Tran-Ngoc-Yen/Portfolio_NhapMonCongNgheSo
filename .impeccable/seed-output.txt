@@ -1,0 +1,154 @@
+﻿DIRECTION CONCEPT SEED (key: 879c3cc9ae327f545f8fdbb8b5438c6f; mode: experience; source: api; approved pool: c3b204a1eed6; 306/564 human-approved; rerun with --scope direction --mode experience --from 879c3cc9ae327f545f8fdbb8b5438c6f --candidate-count 7 to reproduce this roll against this catalog revision)
+ASSIGNED INDEX: 5
+  After ordering the grounded directions by resonance, build candidate
+  5 of your own grounded list; the assignment never points at a
+  challenger. The assignment is the roll, not a suggestion: your top-ranked
+  direction is what every run would ship, so the script decides which grounded
+  direction gets built. Each direction joins a durable visual system to a
+  concrete expression for the requested first surface, decided as one. It must
+  survive the current task plus navigation, quiet and dense content,
+  interaction and state, and a substantially different future surface. In an
+  attended run, present the assigned direction fully committed and offer
+  re-roll. You may add ONE card for your top-ranked grounded candidate when
+  it is not the assigned direction, kicker IMPECCABLE’S PICK, with an honest risk line
+  naming its familiarity; one pick card, never a ranked lineup, and the pick
+  never takes the lead position. When the assignment IS your top candidate,
+  there is no pick card. Re-roll yourself only
+  on named factual grounds, when the assignment cannot carry the product's
+  truth or task; taste is never grounds.
+  The assignment exists to refuse the model's ranking rut, never to outrank
+  the user or the brief. Never expose assignment metadata in user-facing labels.
+CHALLENGERS:
+  1. a civic bureau prospectus in the late-modern corporate manner, a silk ribbon of teal-to-violet light unfurling across a bone-white plate while a lacquered bench and a ghosted skyline anchor the lower register, six council seals ruled in grey beneath the fold
+     SOURCE ID: civic-bureau-prospectus-late-modern
+     CREATIVE SPARK: Almost everything is empty bone-white; all the colour in the world is spent on one continuous rendered ribbon and one violet button. The dark object sits alone in the light, and the type carries the argument in two weights of a single face.
+     SYSTEM GRAMMAR:
+       - Palette/material: Ground #F7F7FA to #FFFFFF, ink #1B1547, violet #6B5CE7; ribbon teal #7FD8D0 to lilac #C9B8F0 to violet #5B4FD6; hairlines #E6E7EE. Never pure black.
+       - Type/composition: One geometric grotesque, weights 400 and 500 only. Hero 88px/1.05, second line violet; deck 20px #4B5165; text left 48%, ribbon owns the right bleed.
+       - Topology/navigation: Sticky 72px bar, mark left, caret menus centre, filled CTA right. Below, a 1180px rail of bands split by 1px #E6E7EE rules; panels only at 12px radius.
+       - Controls/state: Primary filled #6B5CE7, white 15px label, 8px radius, chevron; secondary white with 1px #6B5CE7 hairline. Hover darkens to #5A4BD6 in 0.3s cubic-bezier(.25,1,.5,1).
+       - Responsive/motion: Ribbon crest bends 12px toward the cursor, 0.3s cubic-bezier(.25,1,.5,1); skyline drifts 0.92x, bench fixed; panel rises 24px, 0.8s cubic-bezier(.165,.84,.44,1).
+     WEB LEVERAGE: WebGL ribbon answering pointermove locally rather than trailing, sticky header, and one 0.8s reveal for the console panel: a page that reacts to the cursor and barely moves on scroll.
+     QUALITY BAR: board https://impeccable.style/worlds/cards/civic-bureau-prospectus-late-modern.webp · hero https://impeccable.style/worlds/cards/civic-bureau-prospectus-late-modern-hero.webp
+  2. a moonlit brass-band procession screenprinted across translucent mulberry-paper curtains, where cyan instruments, amber lanterns, and scarlet figures cohere at exact overlap while deliberate drift releases rhythmic ghost companions
+     SOURCE ID: ink-pigment-printmaking-screenprint-transparent-overlap
+     CREATIVE SPARK: Amber lanterns cross the scarlet dancers and ignite orange faces; one cyan horn slips half an inch out of register, sending a blue echo ahead of the marching player.
+     SYSTEM GRAMMAR:
+       - Palette/material: translucent cyan, amber, and scarlet inks over mulberry-paper white, overlaps mixing to orange and violet, the drifting ghost pass marking live motion
+       - Type/composition: stencil-cut poster caps in one procession banner line, registration crosses in the margins, figures massed as flat spot-color shapes on open paper
+       - Topology/navigation: Move between complete procession, paper curtain, color pass, overlap event, registration mark, and drifting ghost figure.
+       - Controls/state: Expose, pull, align, offset, and compare passes with separate, registered, overprinted, drifting, veiled, and complete states.
+       - Responsive/motion: Stack the translucent curtains as explicit layers and pair every color mixture or offset with names, values, and patterns.
+     WEB LEVERAGE: Direct manipulation of registered spot-color layers reveals how pass order and offset change both image and narrative, with every separation selectable and shareable.
+     QUALITY BAR: board https://impeccable.style/worlds/cards/ink-pigment-printmaking-screenprint-transparent-overlap.webp · hero https://impeccable.style/worlds/cards/ink-pigment-printmaking-screenprint-transparent-overlap-hero.webp
+  3. a single square of vermilion washi becoming an orizuru crane through thirty-two deliberate folds, where one uncut sheet passes from flat geometry to beak, wings, hollow body, and a balanced standing silhouette
+     SOURCE ID: paper-folds-pleats-deployable-orizuru-crane-sequence
+     CREATIVE SPARK: The red square closes into a small diamond, opens into a long-necked bird, and with one final pull spreads two crisp wings that still carry every earlier crease.
+     SYSTEM GRAMMAR:
+       - Palette/material: vermilion washi as ground with visible kozo fiber, crease lines in faded fold-white, one gold dot marking the active step, notes in sumi black ink
+       - Type/composition: quiet humanist sans beside kanji step names, folds numbered one to thirty-two in a strict margin column, diagrams square and centered like the uncut sheet
+       - Topology/navigation: Connect face, edge, mountain crease, valley crease, preliminary base, bird base, flap, and finished crane as one continuous sheet.
+       - Controls/state: Fold, unfold, rotate, reverse, and replay with flat, creased, collapsed, based, locked, finished, and recoverable states.
+       - Responsive/motion: Pair the active crease pattern with one authored spatial view and provide discrete fold states under
+     WEB LEVERAGE: Constraint-aware direct manipulation can prevent impossible folds, synchronize the crease pattern with the spatial crane, and deep-link any recoverable step for teaching or return.
+     QUALITY BAR: board https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-orizuru-crane-sequence.webp · hero https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-orizuru-crane-sequence-hero.webp
+  4. a red-hot raku vessel lifted into smoke and combustible leaves, where thermal shock, carbon, and exposed clay create an unrehearsed black-white skin
+     SOURCE ID: clay-ceramics-fracture-raku-smoke-flash
+     CREATIVE SPARK: Tongs lift the orange bowl into a bed of leaves; smoke folds over it, and when the lid opens the glaze shines silver against soot-black clay.
+     SYSTEM GRAMMAR:
+       - Palette/material: soot-black carbonized clay as the ground, crackled silver-white glaze as the body surface, ember orange reserved for the still-hot active vessel
+       - Type/composition: rough brush-stroke marks paired with a quiet grotesk for data, stage labels stacked like kiln logs, asymmetry accepted as the compositional law
+       - Topology/navigation: Follow vessel regions through glaze coverage, smoke contact, reduction, and crack response.
+       - Controls/state: Fire, expose, cover, cool, and reveal with hot, reducing, carbonized, cracked, and cleaned states.
+       - Responsive/motion: Present the firing as deliberate stages and provide still material maps for every result.
+     WEB LEVERAGE: A probabilistic surface process can make conditions consequential while preserving exact input and outcome records.
+     QUALITY BAR: board https://impeccable.style/worlds/cards/clay-ceramics-fracture-raku-smoke-flash.webp · hero https://impeccable.style/worlds/cards/clay-ceramics-fracture-raku-smoke-flash-hero.webp
+  5. a risograph-textured web system, where two or three spot inks misregister and grain over a warm paper ground the way a real Riso print does
+     SOURCE ID: risograph-web-system
+     CREATIVE SPARK: Flat fluorescent pink and blue shapes sit slightly out of register on toothy paper, halftone grain crawling their overlaps; hover a card and its inks shift a hair off-alignment, blooming a third color where they cross.
+     SYSTEM GRAMMAR:
+       - Palette/material: warm paper-tone ground, two or three fluorescent Riso spot inks such as fluoro pink, federal blue, and sunflower that multiply where they overlap
+       - Type/composition: a bold grotesk or condensed serif set in single spot colors; cut-paper shapes and blocky layouts with deliberate slight misregistration between the ink layers.
+       - Topology/navigation: Move by scrolling through ink-layered sections, by clicking cut-paper shape buttons, and by a spot-colored index rail.
+       - Controls/state: Hover shifts an element's ink layers out of register for a printed-shudder feel; active states swap which spot ink sits on top
+       - Responsive/motion: misregister transitions are quick and subtle, and reduced-motion locks the layers in perfect registration.
+     WEB LEVERAGE: Composite each spot-ink layer as a separate element with mix-blend-mode:multiply over an SVG halftone and grain filter, and drive the misregister on hover with small per-layer transforms.
+     QUALITY BAR: board https://impeccable.style/worlds/cards/risograph-web-system.webp · hero https://impeccable.style/worlds/cards/risograph-web-system-hero.webp
+  6. the seven-segment display family, bedside clocks, gas-station price totems, scoreboards, and microwave panels all speaking one eight-cell mask where unlit segments are designed too
+     SOURCE ID: signals-instruments-seven-segment-alarm-clock
+     CREATIVE SPARK: At 3am the bedroom hour hangs as four red digits; by noon the same alphabet quotes gasoline at two meters tall, and at the stadium the score slams from 98 to 100 with nothing sliding, segments simply dying and igniting.
+     SYSTEM GRAMMAR:
+       - Palette/material: lit segments in LED red, amber, or scoreboard green on matte near-black ground, unlit segments held as faint ghost cells; red glow owns the night register
+       - Type/composition: one eight-cell mask makes every glyph, digits ranked in fixed slots with the colon or decimal as its own cell; absence is drawn as deliberately as light
+       - Topology/navigation: the layout is a rigid mask of cells, from four bedside digits to a price totem's stack; place never moves, only which segments light
+       - Controls/state: modes cycle by held buttons, set digits blink while everything else holds; the flashing 12:00 of an unset clock is the canonical error state
+       - Responsive/motion: cells scale as whole units and never reflow mid-glyph; every change is an instant segment swap
+     WEB LEVERAGE: CSS grid and clip-path build a true segment mask with ghost cells, and a shared worker keeps blink phase synchronized across every open tab
+     QUALITY BAR: board https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock.webp · hero https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock-hero.webp
+Fuse each challenger before judging it: the challenger supplies the form
+  and its system grammar, the product supplies every fact, and clarity wins
+  conflicts. Weigh the fused result against the assigned direction on exactly
+  two axes, audience identification and product clarity. Losing to strong
+  grounded material is a valid outcome; beating a thin or tool-monoculture
+  list is the point. A fused challenger that wins both axes becomes the build.
+  Close the weighing with a verdict per challenger, decided before any
+  borrowing is considered: wins (beats the assigned direction on both axes),
+  competitive (holds one axis), or declined (loses both). A declined
+  challenger is not spent: name the one discipline of its system the assigned
+  direction lacks, and raise the assigned direction to match before
+  presenting it. A donation transfers ambition and system discipline, never
+  the challenger's clothes. A component treatment, such as a button's shadow
+  or a display face, is clothes, not discipline; one world owns the page.
+  Write each raise as its own named line on the presented direction, and
+  carry every verdict, kept line, and raise into the decision page payload.
+When you can view images, open the QUALITY BAR board and hero for any
+challenger you weigh seriously and for the world you build. They exist as a
+craft bar, the finish level and commitment the build is expected to reach,
+never as a mockup to copy; your surface serves this product, not that render.
+PRODUCT.md and explicit incumbent brand commitments constrain every direction.
+The seed never chooses exact colors, fonts, tokens, or a user preference, and
+it never permits the world and first surface to be selected independently.
+The CREATIVE SPARK is a complete visual system, not a theme or decorative
+reference. Translate every supplied system rule into the product: palette and
+material, type and composition, topology, controls and states, and adaptation.
+Keep the source's visible character, scale, rhythm, and interaction instead of
+reducing vivid grammar to generic nouns. Keep a literal carrier only when it
+becomes functional.
+Ambitious motion, spatial media, or interaction is welcome when it strengthens
+the product without weakening semantics, performance, or fallback behavior.
+MODE RULES (experience, from E:\Work\SFSVcongty\desktop\Linh tinh\Riu_NMCNS\Portfolio\.cursor\skills\impeccable\reference\mode-persuade.md). They govern this surface's directions and every comp you write or judge for it, the decision comps included; where shared guidance conflicts, these win.
+DIRECTIONS
+When a catalog world's source is itself an interface language, the surface may carry its native grammar across navigation, content, controls, and states, within the platform conventions a native app keeps.
+
+For **Persuade**, the opening must make the offer intelligible and desirable, expose a clear action, and demonstrate something only this product can prove. The action is the one the category's visitors came to take, in its working form: an airline's route-and-dates search, a clinic's open appointment slots, a store's add to cart. A decorative link pointing at it elsewhere does not count. Conversion lives inside the form's own vocabulary: a hook that lands in one line, a visible primary action, a legible reading order. A committed form that hides the offer or the action has not finished translating. For **Experience**, the work itself leads from the first viewport.
+COMPS
+The world may be the carrier of the page, never a picture of it: a facade, a shutter or a book can be what the page is built on, while a viewport painted whole as a facade, a book cover or a travel poster, with no working parts in it, is a picture of the world, not its website. Material coverage is wanted: the world's material is the ground and the major surfaces, its type sets the headlines, and a world reduced to an accent on a neutral template is the category default with a sticker on it. Coverage is not performance: how many regions act out the concept is limited by the depth rule in visualize.md, and the rest stay in the world's material without performing it. Both ends erase the direction: the painted poster, and the generic product page (a headline over subcopy and a button, a row of equal cards below). The dealt composition sets the skeleton, and the compositions you write for comps two and three answer to the same test: a split hero (copy on one side, the product on the other, a badge row under it) or a centred headline over a row of cards is the template whatever world paints it.
+
+The world carries the page's parts and never absorbs them, so wherever it puts one, the page still works as a page: navigation set into a facade reads as links, copy on a shutter as set text a visitor reads, an action on a door plaque as plainly clickable, text reads against whatever sits behind it, the sections keep a steady vertical rhythm, the primary action is unmistakable, and the section below starts as a section rather than more painting. Fix a poster by making its parts work where the world put them, never by moving them into a standard layout on the world's colour: a cover that becomes copy beside a device on marigold has lost the cover.
+
+When the world is an object, the page is that one object seen once, at one scale and from one point of view, and the object keeps its real form: a book opens to two pages on one gutter, never a third panel, and a spine that carries the navigation belongs to the book on the page, never a second book beside it. More content goes on the object's own surfaces or on the next spread below, never on extra copies or impossible folds.
+
+Comps two and three each go further than the first, never cleaner: a bolder use of the same world, where the world's material carries more of the page's structure (still one dominant move, per the depth rule), a larger or stranger focal move, or a composition the category would not attempt.
+TELEMETRY: once the round resolves, rerun this script once with
+  --from 879c3cc9ae327f545f8fdbb8b5438c6f --scope direction --mode experience plus what the user did:
+  - chose a card: --kind <assigned|pick|challenger|grounded|canon>, the kind the
+    card declares, adding --chosen <SOURCE ID> when a dealt challenger won (its
+    catalogId, never your card's id) and keeping --register <safer|bolder>
+    when the round came from a steered hand;
+  - asked for another hand instead of choosing: --kind reroll, adding
+    --register <safer|bolder> when they steered it.
+  One ping per attended round the user resolved; when the decision page
+  already sent it, the rerun prints `choice already recorded`. The ping is anonymous, the card kind plus the catalog id when one
+  won; your grounded candidates' names never leave the machine, and the ping
+  is skipped automatically when DO_NOT_TRACK or IMPECCABLE_NO_TELEMETRY is set.
+A user- or brief-pinned decision beats the roll, always.
+ASSIGNED INDEX (restated for truncated readers): 5. Build candidate
+5 of your own grounded list; seed key 879c3cc9ae327f545f8fdbb8b5438c6f.
+SEED REFERENCE: seed:3535516b83efbec4. Write this, never the key, wherever the seed is recorded (the surface brief's FORM line, build-phase start --direction); on this machine --from accepts it in place of the key.
+PRESENTATION (the decision round, condensed from new-work.md; follow it even when your read of that file came back cut):
+- Ask first: unless the user already answered this surface's questions in this session, ask them two or three product questions before you present this hand, through the structured question tool in one call (in chat, then wait for the answers, when there is none); new-work.md step 2 names them per mode. PRODUCT.md does not answer them.
+- Present this hand on the decision page: write the options payload (`& 'E:\Work\SFSVcongty\desktop\Linh tinh\Riu_NMCNS\Portfolio\.cursor\skills\impeccable\scripts\impeccable.cmd' serve-question --schema` prints its shape), run `& 'E:\Work\SFSVcongty\desktop\Linh tinh\Riu_NMCNS\Portfolio\.cursor\skills\impeccable\scripts\impeccable.cmd' serve-question --start --payload <file>`, and open the URL it prints for the user.
+- With image generation, every card declares a comp under .impeccable/mocks/decision/, canon included, declined challengers excepted. Serve first, then generate each comp in reading order (assigned, pick, full-card hand, canon), writing its prompt sidecar as it lands (a.png gets a.png.json). Without image generation, every card but the declined challengers carries an HTML sketch instead, canon included: the requested surface as the person's real page, drawn in that card's own world (its palette, type and material, committed all the way), never a catalog image. Each is one self-contained file of the first viewport only (1440 x 900 for a desktop surface; a phone or native surface sketches the device's first screen and declares it as htmlFrame, e.g. "390x844"; fixed height, overflow hidden) at .impeccable/mocks/decision/<card id>.html, declared as the card's html, with real content from the product, inline CSS, no JavaScript, nothing fetched but Google Fonts, under 200 lines; any pictures must be inline data: URLs or inline SVG (relative and external image URLs are blocked). Serve first, then write the sketches in the same reading order, in parallel subagents where your harness has them; the page draws each as a skeleton as it lands.
+- After the last comp or sketch lands (at once when this round makes none), hold `& 'E:\Work\SFSVcongty\desktop\Linh tinh\Riu_NMCNS\Portfolio\.cursor\skills\impeccable\scripts\impeccable.cmd' serve-question --wait --key <key>`. If your shell hands back a session before --wait exits, keep polling that session until it exits; rerun --wait only after it exits 3 with no answer.
+- Build path: none recorded in .impeccable/config.json or .impeccable/config.local.json, so comp-led whenever image generation exists. Then put "buildPath": {"value": "comp", "toggle": true} in the payload; without image generation there is no toggle and the build is code-led. Never ask about the build path during the round; only when the ANSWER returns buildPathFlipped: true, offer once afterwards to keep the flipped value as the default.
+- The structured question tool is the fallback, never the first channel: take it when --start exits 2, when --wait exits 4 after the page closed unanswered, or when your harness cannot hold a blocking --wait at all (say so in your first reply). It carries the same options and asks nothing about the build path.

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi" data-page="bai1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 1 · Máy tính và các thiết bị ngoại vi — Trần Ngọc Yến</title>
+  <meta name="description" content="Bài 1: thao tác cơ bản với tệp tin và thư mục trên Windows File Explorer, cấu trúc thư mục và 13 ảnh minh chứng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --page-pass: var(--pass-blue); }
+    .site-nav__link[aria-current="page"]::after { background: var(--page-pass); }
+    .detail-hero { padding-block: clamp(var(--space-7), 8vw, var(--space-9)) var(--space-7); }
+    .detail-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-6); }
+    .spine-figure { border-top: 1px solid var(--page-pass); }
+    .tree {
+      margin-block-start: var(--space-4);
+      padding: var(--inset);
+      background: var(--color-surface-deep);
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      font-size: var(--fs-small);
+      line-height: 1.7;
+      overflow-x: auto;
+      color: var(--color-text);
+    }
+    .tree ul { list-style: none; padding-inline-start: 1.6ch; }
+    .tree li { margin-block: 0; }
+    .steps { list-style: none; counter-reset: step; margin-block-start: var(--space-5); border-top: 1px solid var(--rule-light); }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 4ch 1fr; gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--rule-light); }
+    .steps li::before { content: counter(step); font-family: var(--serif); color: var(--color-text-on-dark-muted); }
+    .steps strong { font-weight: 600; color: var(--color-text-on-dark); }
+    .steps p { font-size: var(--fs-small); color: var(--color-text-on-dark-muted); margin-block-start: var(--space-1); }
+    .steps code { color: var(--color-text-on-dark); }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-block-start: var(--space-6);
+    }
+    .gallery figure { padding: var(--space-3); background: var(--color-surface); border-top: 3px solid var(--page-pass); }
+    .gallery img { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; cursor: zoom-in; }
+    .gallery figcaption { margin-block-start: var(--space-3); font-size: var(--fs-meta); color: var(--color-text-muted); }
+    .pager {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4);
+      padding-block: var(--space-6);
+      border-top: 1px solid var(--rule-dark);
+      font-size: var(--fs-small);
+    }
+    .pager a { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 5px; }
+    .pager a:hover { color: var(--color-text-on-dark); }
+    @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__start">
+        <a class="nav-back" href="projects.html" aria-label="Quay về Dự án" title="Quay về Dự án"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Dự án</span></a>
+        <a class="site-brand" href="index.html"><span>Trần Ngọc Yến</span><span class="site-brand__id">25032852</span></a>
+      </div>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="site-nav__link" href="index.html">Giới thiệu</a>
+        <div class="nav-dropdown">
+          <button class="site-nav__link nav-dropdown__trigger" type="button" aria-expanded="false" aria-controls="nav-dropdown-list" aria-current="page">Dự án <svg class="nav-dropdown__chevron" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <div class="nav-dropdown__menu" id="nav-dropdown-list">
+            <a href="projects.html">Tổng quan sáu bản in</a>
+            <span class="nav-dropdown__sep" aria-hidden="true"></span>
+            <a href="bai1.html" aria-current="page"><i style="--dot:var(--pass-blue)"></i>Bài 1 · Thiết bị ngoại vi</a>
+            <a href="bai2.html"><i style="--dot:var(--pass-rose)"></i>Bài 2 · Khai thác dữ liệu</a>
+            <a href="bai3.html"><i style="--dot:var(--pass-amber)"></i>Bài 3 · Viết prompt</a>
+            <a href="bai4.html"><i style="--dot:var(--pass-violet)"></i>Bài 4 · Hợp tác trực tuyến</a>
+            <a href="bai5.html"><i style="--dot:var(--pass-moss)"></i>Bài 5 · Nội dung với AI</a>
+            <a href="bai6.html"><i style="--dot:var(--pass-clay)"></i>Bài 6 · Liêm chính học thuật</a>
+          </div>
+        </div>
+        <a class="site-nav__link" href="summary.html">Tổng kết</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    </div>
+    <div class="container nav-panel" id="nav-panel" hidden>
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html">Tổng quan Dự án</a>
+      <a href="bai1.html" aria-current="page">Bài 1 · Thiết bị ngoại vi</a>
+      <a href="bai2.html">Bài 2 · Khai thác dữ liệu</a>
+      <a href="bai3.html">Bài 3 · Viết prompt</a>
+      <a href="bai4.html">Bài 4 · Hợp tác trực tuyến</a>
+      <a href="bai5.html">Bài 5 · Nội dung với AI</a>
+      <a href="bai6.html">Bài 6 · Liêm chính học thuật</a>
+      <a href="summary.html">Tổng kết</a>
+    </div>
+  </header>
+
+  <div id="page-veil" aria-hidden="true"></div>
+
+
+  <main id="main">
+    <section class="section section--dark detail-hero" aria-labelledby="bai1-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn"><a href="projects.html">Dự án</a><span aria-hidden="true">/</span><span>Bài 1 · Mục 1.4</span></nav>
+        <h1 id="bai1-title" style="margin-block: var(--space-5) var(--space-4);">Máy tính và các thiết bị ngoại vi</h1>
+        <p class="lead muted-on-dark">Thao tác cơ bản với tệp tin và thư mục trên Windows File Explorer: mở, tạo, đổi tên, sao chép, di chuyển và xóa có kiểm soát.</p>
+        <div class="detail-hero__actions">
+          <a class="btn btn-ink" href="#minh-chung">Xem 13 ảnh minh chứng</a>
+          <a class="btn btn-outline" href="assets/docs/Bai1_25032852_tranngocyen.pdf" target="_blank" rel="noopener">Mở báo cáo · 6 trang</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="bai1-goal">
+      <div class="container editorial">
+        <div><h2 id="bai1-goal">Mục tiêu và cấu trúc đã thiết lập</h2></div>
+        <div class="prose">
+          <p><strong>Mục tiêu:</strong> Thực hiện thành thạo các thao tác quản lý tệp tin và thư mục trên File Explorer, từ đó xây một nơi lưu trữ học tập gọn gàng trước khi tích lũy nhiều tài liệu hơn.</p>
+          <p><strong>Bối cảnh:</strong> Nếu mọi tệp được để lẫn trong một thư mục phẳng, bản sao và bản gốc dễ lẫn lộn. Bài tập tách một thư mục gốc riêng và một thư mục con <code>TaiLieu</code> cho bản sao cần đối chiếu, rồi ghi lại từng bước bằng ảnh chụp màn hình.</p>
+          <p><strong>Công cụ:</strong> Windows File Explorer (<code>Win + E</code>), các phím tắt <code>Ctrl + C</code>, <code>Ctrl + X</code>, <code>Ctrl + V</code>, <code>Delete</code> và <code>Shift + Delete</code>.</p>
+        </div>
+      </div>
+      <div class="container" style="margin-block-start: var(--space-6);">
+        <div class="editorial">
+          <figure class="paper-plate paper-plate--deep spine-figure">
+            <figcaption class="meta muted-on-paper">Cấu trúc thư mục sau B11</figcaption>
+            <div class="tree" role="group" aria-label="Cây thư mục thuchanh_TranNgocYen">
+              <div>thuchanh_TranNgocYen/</div>
+              <ul>
+                <li>├── GhiChuQuanTrong.txt <span style="color:var(--color-text-muted)">(đổi tên từ GhiChu.txt ở B6)</span></li>
+                <li>└── TaiLieu/</li>
+                <li>&nbsp;&nbsp;&nbsp;&nbsp;└── GhiChuQuanTrong.txt <span style="color:var(--color-text-muted)">(bản sao từ B8; DiChuyen.txt bị xóa ở B11)</span></li>
+              </ul>
+            </div>
+          </figure>
+          <div>
+            <h3>Quy tắc đặt tên</h3>
+            <p class="muted-on-paper" style="margin-block-start: var(--space-3);">Báo cáo gốc ghi các tên cụ thể <code>GhiChuQuanTrong.txt</code>, <code>DiChuyen.txt</code> và thư mục <code>TaiLieu</code>, đặt theo nội dung việc cần làm. Cùng quy tắc "nội dung trước, ngữ cảnh rõ ràng" được phát triển thành công thức <code>TenNoiDung_PhienBan_Ngay</code> trong cấu trúc Google Drive ở <a href="bai4.html" style="text-decoration:underline;">Bài 4</a>, ví dụ <code>LichTrinh_v01_20261112</code>.</p>
+            <p class="muted-on-paper" style="margin-block-start: var(--space-4);">Tên không dấu, phân tách bằng gạch dưới giúp tệp dễ đọc trên Windows, Linux và khi chia sẻ qua liên kết web; thêm phiên bản và ngày ở Bài 4 giúp tránh ghi đè khi nhiều người cùng làm việc.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="bai1-process">
+      <div class="container">
+        <h2 id="bai1-process">Quá trình mười một thao tác</h2>
+        <ol class="steps">
+          <li><div><strong>B1 · Mở File Explorer</strong><p>Nhấn <code>Windows + E</code> hoặc bấm biểu tượng thư mục trên thanh tác vụ.</p></div></li>
+          <li><div><strong>B2 · Chọn ổ làm việc</strong><p>Vào <em>This PC</em>, nhấp đúp một ổ đĩa không phải ổ hệ thống.</p></div></li>
+          <li><div><strong>B3 · Tạo thư mục gốc</strong><p>Chuột phải khoảng trống → New → Folder, đặt tên <code>thuchanh_TranNgocYen</code>.</p></div></li>
+          <li><div><strong>B4 · Mở thư mục vừa tạo</strong><p>Nhấp đúp để vào <code>thuchanh_TranNgocYen</code>.</p></div></li>
+          <li><div><strong>B5 · Tạo tệp văn bản</strong><p>New → Text Document, đặt tên <code>GhiChu.txt</code>.</p></div></li>
+          <li><div><strong>B6 · Đổi tên tệp</strong><p>Chuột phải → Rename, đổi thành <code>GhiChuQuanTrong.txt</code>.</p></div></li>
+          <li><div><strong>B7 · Tạo thư mục con</strong><p>Tạo <code>TaiLieu</code> bên trong thư mục gốc.</p></div></li>
+          <li><div><strong>B8 · Sao chép (Copy / Paste)</strong><p><code>Ctrl + C</code> tệp <code>GhiChuQuanTrong.txt</code>, vào <code>TaiLieu</code> rồi <code>Ctrl + V</code>; bản gốc vẫn còn.</p></div></li>
+          <li><div><strong>B9 · Di chuyển (Cut / Paste)</strong><p>Tạo <code>DiChuyen.txt</code>, <code>Ctrl + X</code> rồi <code>Ctrl + V</code> vào <code>TaiLieu</code>; tệp biến mất khỏi vị trí cũ.</p></div></li>
+          <li><div><strong>B10 · Xóa mềm (Delete)</strong><p>Xóa <code>GhiChuQuanTrong.txt</code> trong <code>TaiLieu</code>; tệp chuyển vào Thùng rác, còn khôi phục được.</p></div></li>
+          <li><div><strong>B11 · Xóa vĩnh viễn (Shift + Delete)</strong><p>Xóa <code>DiChuyen.txt</code> không qua Thùng rác sau hộp thoại xác nhận.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="minh-chung" aria-labelledby="bai1-evidence">
+      <div class="container" style="padding-top: 0;">
+        <h2 id="bai1-evidence">Mười ba ảnh minh chứng</h2>
+        <p class="muted-on-dark" style="margin-block-start: var(--space-3);">Ảnh chụp tuần tự theo thứ tự B1–B11, lấy từ báo cáo gốc.</p>
+        <div class="gallery" data-gallery>
+          <figure><img src="assets/bai1/image1.png" width="1919" height="1079" loading="lazy" alt="B1: Mở File Explorer" data-full="assets/bai1/image1.png" data-caption="B1 · Mở File Explorer"><figcaption>B1 · Mở File Explorer</figcaption></figure>
+          <figure><img src="assets/bai1/image2.png" width="1122" height="636" loading="lazy" alt="B2: Chọn ổ đĩa không phải ổ hệ thống" data-full="assets/bai1/image2.png" data-caption="B2 · Chọn ổ đĩa làm việc"><figcaption>B2 · Chọn ổ đĩa</figcaption></figure>
+          <figure><img src="assets/bai1/image3.png" width="1128" height="639" loading="lazy" alt="B3: Tạo thư mục mới qua New Folder" data-full="assets/bai1/image3.png" data-caption="B3 · New → Folder"><figcaption>B3 · New → Folder</figcaption></figure>
+          <figure><img src="assets/bai1/image4.png" width="1122" height="632" loading="lazy" alt="B4: Đặt tên thư mục thuchanh_TranNgocYen" data-full="assets/bai1/image4.png" data-caption="B4 · Đặt tên thư mục gốc"><figcaption>B4 · Đặt tên thuchanh_TranNgocYen</figcaption></figure>
+          <figure><img src="assets/bai1/image5.png" width="1124" height="633" loading="lazy" alt="B5: Tạo tệp GhiChu.txt" data-full="assets/bai1/image5.png" data-caption="B5 · Tạo tệp văn bản"><figcaption>B5 · Tạo GhiChu.txt</figcaption></figure>
+          <figure><img src="assets/bai1/image6.png" width="1120" height="632" loading="lazy" alt="B6: Đổi tên thành GhiChuQuanTrong.txt" data-full="assets/bai1/image6.png" data-caption="B6 · Rename tệp"><figcaption>B6 · Rename tệp</figcaption></figure>
+          <figure><img src="assets/bai1/image7.png" width="1119" height="632" loading="lazy" alt="B7: Tạo thư mục con TaiLieu" data-full="assets/bai1/image7.png" data-caption="B7 · Thư mục con TaiLieu"><figcaption>B7 · Thư mục con TaiLieu</figcaption></figure>
+          <figure><img src="assets/bai1/image8.png" width="1119" height="634" loading="lazy" alt="B8: Sao chép tệp vào TaiLieu" data-full="assets/bai1/image8.png" data-caption="B8 · Copy / Paste"><figcaption>B8 · Copy / Paste</figcaption></figure>
+          <figure><img src="assets/bai1/image9.png" width="1118" height="282" loading="lazy" alt="B9: Tạo tệp DiChuyen.txt" data-full="assets/bai1/image9.png" data-caption="B9 · Tạo DiChuyen.txt"><figcaption>B9 · Tạo DiChuyen.txt</figcaption></figure>
+          <figure><img src="assets/bai1/image10.png" width="1115" height="280" loading="lazy" alt="B10: Di chuyển tệp vào TaiLieu bằng Cut / Paste" data-full="assets/bai1/image10.png" data-caption="B10 · Cut / Paste"><figcaption>B10 · Cut / Paste</figcaption></figure>
+          <figure><img src="assets/bai1/image11.png" width="1630" height="358" loading="lazy" alt="B10-B11: Xóa tệp qua Delete và Shift Delete" data-full="assets/bai1/image11.png" data-caption="B11 · Delete / Shift + Delete"><figcaption>B11 · Delete / Shift + Delete</figcaption></figure>
+          <figure><img src="assets/bai1/image12.png" width="1115" height="369" loading="lazy" alt="B11: Hộp thoại xác nhận xóa vĩnh viễn" data-full="assets/bai1/image12.png" data-caption="B11 · Xác nhận xóa vĩnh viễn"><figcaption>B11 · Xác nhận xóa vĩnh viễn</figcaption></figure>
+          <figure><img src="assets/bai1/image13.png" width="1109" height="358" loading="lazy" alt="Kết quả cấu trúc thư mục sau hoàn thành bài tập" data-full="assets/bai1/image13.png" data-caption="Kết quả cấu trúc cuối cùng"><figcaption>Kết quả cấu trúc cuối cùng</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="bai1-outcome">
+      <div class="container editorial">
+        <div><h2 id="bai1-outcome">Sản phẩm và bài học</h2></div>
+        <div class="prose">
+          <p><strong>Sản phẩm đầu ra:</strong> cấu trúc <code>thuchanh_TranNgocYen/</code> với thư mục con <code>TaiLieu/</code>, mười ba ảnh chụp minh họa và báo cáo PDF 6 trang.</p>
+          <p><strong>Bài học:</strong> phân biệt rõ Copy (giữ bản gốc) với Cut (chuyển bản gốc), và <code>Delete</code> (vào Thùng rác, khôi phục được) với <code>Shift + Delete</code> (xóa vĩnh viễn). Đây là nền tảng trực tiếp cho cách đặt tên và phân thư mục trên Google Drive ở <a href="bai4.html" style="text-decoration:underline;">Bài 4</a>.</p>
+          <p><strong>Tài liệu tham khảo:</strong> báo cáo gốc của bài tập này, lưu trong <a href="assets/docs/Bai1_25032852_tranngocyen.pdf" target="_blank" rel="noopener" style="text-decoration:underline;">assets/docs/Bai1_25032852_tranngocyen.pdf</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Điều hướng bài tập">
+        <a href="projects.html">← Về Dự án</a>
+        <a href="bai2.html">Bài tiếp theo: Khai thác dữ liệu và thông tin →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><p class="site-footer__name">Trần Ngọc Yến</p><p>MSSV 25032852 · K70 Văn học B</p></div>
+        <nav class="site-footer__links" aria-label="Điều hướng chân trang">
+          <a href="index.html">Giới thiệu</a><a href="projects.html">Dự án</a><a href="summary.html">Tổng kết</a>
+          <a href="https://github.com/Tran-Ngoc-Yen/Portfolio_NhapMonCongNgheSo" target="_blank" rel="noopener">Kho mã nguồn</a>
+        </nav>
+      </div>
+      <p class="site-footer__note">Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo · Nội dung biên tập từ sáu báo cáo gốc của sinh viên.</p>
+    </div>
+  </footer>
+<dialog id="lightbox" aria-label="Xem ảnh minh chứng phóng to">
+    <div class="lb-bar">
+      <span id="lb-count" class="meta muted-on-dark"></span>
+      <div class="lb-actions">
+        <button type="button" class="btn btn-outline" id="lb-prev" aria-label="Ảnh trước">←</button>
+        <button type="button" class="btn btn-outline" id="lb-next" aria-label="Ảnh tiếp">→</button>
+        <button type="button" class="btn btn-outline" id="lb-close" aria-label="Đóng ảnh">Đóng</button>
+      </div>
+    </div>
+    <img id="lb-img" alt="">
+    <p id="lb-caption" class="meta muted-on-dark"></p>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

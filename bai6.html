@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi" data-page="bai6">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 6 · An toàn và liêm chính học thuật — Trần Ngọc Yến</title>
+  <meta name="description" content="Bài 6: ba lớp chính sách AI tại ĐHQGHN, nhật ký bốn prompt và cách xử lý đầu ra, ba vấn đề đạo đức, sáu nguyên tắc cá nhân và infographic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --page-pass: var(--pass-clay); }
+    .site-nav__link[aria-current="page"]::after { background: var(--page-pass); }
+    .detail-hero { padding-block: clamp(var(--space-7), 8vw, var(--space-9)) var(--space-7); }
+    .detail-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-6); }
+    .disclosure { margin-block-start: var(--space-5); max-inline-size: 68ch; padding: var(--inset); background: var(--color-surface-deep); color: var(--color-text); font-size: var(--fs-small); border-inline-start: 1px solid var(--page-pass); }
+    .layer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-block-start: var(--space-6); }
+    .layer { padding: var(--inset); background: var(--color-surface); border-top: 1px solid var(--page-pass); color: var(--color-text); }
+    .layer h3 { font-size: var(--fs-h4); margin-block-end: var(--space-3); color: var(--color-text); }
+    .layer p, .layer li { font-size: var(--fs-small); max-inline-size: 68ch; color: var(--color-text); }
+    .layer ul { margin-block-start: var(--space-3); padding-inline-start: 1.2em; color: var(--color-text); }
+    .layer ul { margin-block-start: var(--space-3); padding-inline-start: 1.2em; }
+    .layer li + li { margin-block-start: var(--space-2); }
+    .journal { list-style: none; counter-reset: entry; margin-block-start: var(--space-5); border-top: 1px solid var(--rule-dark); }
+    .journal li { counter-increment: entry; padding-block: var(--space-5); border-bottom: 1px solid var(--rule-dark); font-size: var(--fs-small); }
+    .journal h3 { font-size: var(--fs-h4); margin-block-end: var(--space-3); }
+    .journal h3::before { content: 'Prompt ' counter(entry) ' · '; color: var(--page-pass); }
+    .journal p, .section--soft > .container > p { max-inline-size: 62ch; }
+    .journal em { color: var(--color-text-on-dark-muted); font-style: normal; }
+    .principles { counter-reset: rule; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-block-start: var(--space-5); }
+    .principles li { counter-increment: rule; padding: var(--inset); background: var(--color-surface); border-top: 3px solid var(--page-pass); font-size: var(--fs-small); color: var(--color-text); }
+    .principles h3 { font-size: var(--fs-h4); margin-block-end: var(--space-2); color: var(--color-text); }
+    .principles h3::before { content: counter(rule) '. '; color: var(--color-text-muted); }
+    .infographic { margin-block-start: var(--space-6); padding: var(--space-4); background: var(--color-surface); border-top: 1px solid var(--page-pass); }
+    .infographic img { inline-size: 100%; block-size: auto; cursor: zoom-in; }
+    .infographic figcaption { margin-block-start: var(--space-3); font-size: var(--fs-meta); color: var(--color-text-muted); }
+    .source-list { counter-reset: ref; list-style: none; margin-block-start: var(--space-4); border-top: 1px solid var(--color-border-on-paper); }
+    .source-list li { counter-increment: ref; padding-block: var(--space-3); border-bottom: 1px solid var(--color-border-on-paper); font-size: var(--fs-small); }
+    .source-list li::before { content: '[' counter(ref) '] '; color: var(--color-text-muted); }
+    .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-6); border-top: 1px solid var(--rule-dark); font-size: var(--fs-small); }
+    .pager a { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 5px; }
+    @media (max-width: 900px) { .layer-grid, .principles { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__start">
+        <a class="nav-back" href="projects.html" aria-label="Quay về Dự án" title="Quay về Dự án"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Dự án</span></a>
+        <a class="site-brand" href="index.html"><span>Trần Ngọc Yến</span><span class="site-brand__id">25032852</span></a>
+      </div>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="site-nav__link" href="index.html">Giới thiệu</a>
+        <div class="nav-dropdown">
+          <button class="site-nav__link nav-dropdown__trigger" type="button" aria-expanded="false" aria-controls="nav-dropdown-list" aria-current="page">Dự án <svg class="nav-dropdown__chevron" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <div class="nav-dropdown__menu" id="nav-dropdown-list">
+            <a href="projects.html">Tổng quan sáu bản in</a>
+            <span class="nav-dropdown__sep" aria-hidden="true"></span>
+            <a href="bai1.html"><i style="--dot:var(--pass-blue)"></i>Bài 1 · Thiết bị ngoại vi</a>
+            <a href="bai2.html"><i style="--dot:var(--pass-rose)"></i>Bài 2 · Khai thác dữ liệu</a>
+            <a href="bai3.html"><i style="--dot:var(--pass-amber)"></i>Bài 3 · Viết prompt</a>
+            <a href="bai4.html"><i style="--dot:var(--pass-violet)"></i>Bài 4 · Hợp tác trực tuyến</a>
+            <a href="bai5.html"><i style="--dot:var(--pass-moss)"></i>Bài 5 · Nội dung với AI</a>
+            <a href="bai6.html" aria-current="page"><i style="--dot:var(--pass-clay)"></i>Bài 6 · Liêm chính học thuật</a>
+          </div>
+        </div>
+        <a class="site-nav__link" href="summary.html">Tổng kết</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    </div>
+    <div class="container nav-panel" id="nav-panel" hidden>
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html">Tổng quan Dự án</a>
+      <a href="bai1.html">Bài 1 · Thiết bị ngoại vi</a>
+      <a href="bai2.html">Bài 2 · Khai thác dữ liệu</a>
+      <a href="bai3.html">Bài 3 · Viết prompt</a>
+      <a href="bai4.html">Bài 4 · Hợp tác trực tuyến</a>
+      <a href="bai5.html">Bài 5 · Nội dung với AI</a>
+      <a href="bai6.html" aria-current="page">Bài 6 · Liêm chính học thuật</a>
+      <a href="summary.html">Tổng kết</a>
+    </div>
+  </header>
+
+  <div id="page-veil" aria-hidden="true"></div>
+
+
+  <main id="main">
+    <section class="section section--dark detail-hero" aria-labelledby="bai6-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn"><a href="projects.html">Dự án</a><span aria-hidden="true">/</span><span>Bài 6 · Mục 6.4</span></nav>
+        <h1 id="bai6-title" style="margin-block: var(--space-5) var(--space-4);">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h1>
+        <p class="lead muted-on-dark">Đọc chính sách đang hiệu lực, ghi nhật ký prompt – đầu ra – chỉnh sửa, phân tích ranh giới đạo đức và rút bộ sáu nguyên tắc cá nhân kèm infographic.</p>
+        <div class="detail-hero__actions">
+          <a class="btn btn-ink" href="#nhật-ky">Xem nhật ký bốn prompt</a>
+          <a class="btn btn-outline" href="assets/docs/Bai6_tranngocyen-25032852-bao_cao_bt4_su_dung_ai_co_trach_nhiem.pdf" target="_blank" rel="noopener">Mở báo cáo · 4 trang</a>
+        </div>
+        <div class="disclosure"><strong>Công bố sử dụng AI:</strong> báo cáo được soạn với sự hỗ trợ của Claude (Anthropic, mô hình Sonnet 5.5) cho dàn ý, đối chiếu chính sách công khai và thiết kế infographic. Toàn bộ nhận định, chọn lọc nguồn, chỉnh sửa và trách nhiệm nội dung thuộc về người học.</div>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="bai6-goal">
+      <div class="container editorial">
+        <div><h2 id="bai6-goal">Mục tiêu và phạm vi chính sách</h2></div>
+        <div class="prose">
+          <p><strong>Bốn việc đã làm:</strong> (i) đọc chính sách đang có hiệu lực đối với người học tại Đại học Quốc gia Hà Nội; (ii) thực hiện một nhiệm vụ học tập có hỗ trợ AI và ghi nhật ký prompt – đầu ra – chỉnh sửa; (iii) phân tích ranh giới đạo đức; (iv) rút bộ nguyên tắc cá nhân và minh họa bằng infographic.</p>
+          <p><strong>Không giả định:</strong> bài không cho rằng ĐHQGHN đã ban hành một quy chế AI thống nhất, công khai cho toàn hệ thống. Phần dưới tách ba lớp: khung quốc gia, quy định đơn vị thành viên, và khoảng trống còn lại. Đây là nhận định dựa trên tài liệu công khai tại thời điểm viết, không thay thế tư vấn pháp lý của nhà trường.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="bai6-policy">
+      <div class="container">
+        <h2 id="bai6-policy">Ba lớp chính sách · ĐHQGHN trong khung quốc gia</h2>
+        <div class="layer-grid">
+          <article class="layer">
+            <h3>Lớp quốc gia · Thông tư 49/2026/TT-BGDĐT</h3>
+            <p>Từ 15/8/2026, Thông tư 49/2026/TT-BGDĐT là văn bản chuyên ngành đầu tiên quy định việc dùng AI trong đào tạo và nghiên cứu khoa học. Trục tư tưởng: AI là công cụ hỗ trợ; người học và nhà nghiên cứu chịu trách nhiệm về sản phẩm; cơ sở giáo dục ban hành quy tắc ứng xử nội bộ.</p>
+            <p>Hành vi vi phạm liêm chính gắn với AI: gian lận học tập/kiểm tra/nghiên cứu, đạo văn, làm sai lệch hoặc giả mạo dữ liệu, nhờ công cụ làm hộ bài, không công bố việc dùng AI khi cơ sở yêu cầu. Điểm then chốt là cấm lấy đầu ra AI thay cho năng lực được đánh giá, chứ không phải "cấm AI".</p>
+          </article>
+          <article class="layer">
+            <h3>Lớp ĐHQGHN · quản trị phân tán</h3>
+            <p>Không tìm thấy quyết định AI học thuật thống nhất áp dụng đồng loạt mọi trường thành viên với ngưỡng, biểu mẫu và chế tài chi tiết. Đây là mô hình quản trị phân tán: người học phải đọc quy định của đơn vị mình, không chỉ cổng <code>vnu.edu.vn</code>.</p>
+            <ul>
+              <li><strong>ĐHNN (2023):</strong> sao chép trực tiếp kết quả AI vào khóa luận không đúng quy cách bị xếp đạo văn.</li>
+              <li><strong>ĐHGD:</strong> kiểm tra đạo văn 100% sản phẩm, bổ sung kiểm tra dấu vết AI, hướng dẫn trích dẫn công cụ.</li>
+              <li><strong>HSB, QĐ 62/QĐ-QT&amp;KD-DBCL (13/01/2025):</strong> dùng Turnitin; ngưỡng tương đồng dưới 25%; nghi ngờ AI trên 90% chuyển Hội đồng liêm chính — máy dò là tín hiệu, không phải chân lý.</li>
+              <li><strong>ĐHVN, QĐ 1663/QĐ-ĐHVN (19/12/2025):</strong> không công bố dùng AI là vi phạm; điểm máy dò chỉ tham khảo.</li>
+              <li><strong>USSH:</strong> đẩy khung năng lực AI, tập huấn và hướng dẫn dùng có trách nhiệm.</li>
+            </ul>
+          </article>
+          <article class="layer">
+            <h3>Đối sánh ngoài ĐHQGHN &amp; nhận định</h3>
+            <p>Khoa CNTT – ĐH Kinh tế Quốc dân công bố hướng dẫn "đèn giao thông" (được / hạn chế / cấm). Một số đơn vị ĐHQG-HCM nhấn mạnh công bố tỷ lệ và phạm vi dùng AI, kiểm chứng đầu ra, trích dẫn công cụ, không coi AI là đồng tác giả, không đưa dữ liệu mật vào prompt.</p>
+            <p><strong>Nhận định cá nhân:</strong> điểm giống là minh bạch và trách nhiệm cá nhân; điểm khác là mức độ dễ tìm, dễ áp của một văn bản toàn hệ thống. Khoảng trống lớn nhất của ĐHQGHN không phải thái độ với AI mà là sự không đồng đều giữa các trường thành viên — sinh viên dễ hiểu nhầm "bạn khác được dùng thì mình cũng được".</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" style="padding-top: var(--space-7);" id="nhật-ky" aria-labelledby="bai6-journal">
+      <div class="container">
+        <h2 id="bai6-journal">Nhật ký nhiệm vụ có hỗ trợ AI</h2>
+        <p class="muted-on-dark" style="margin-block-start: var(--space-3);">Nhiệm vụ chọn để thí nghiệm chính là phần tổng hợp chính sách (mục 2 của báo cáo) — việc AI dễ làm "trông rất chuyên nghiệp" nhưng dễ bịa số quyết định hoặc gộp nhiều trường thành một chính sách. Mục tiêu là luyện kiểm chứng, không phải tăng tốc đánh máy.</p>
+        <p class="muted-on-dark" style="margin-block-start: var(--space-3);"><strong>Công cụ:</strong> Claude (Anthropic), phiên bản Sonnet 5.5, có tìm kiếm web. <strong>Ràng buộc tự đặt:</strong> không bịa văn bản ĐHQGHN nếu không tìm thấy; phân biệt tin báo chí với văn bản gốc; mọi số quyết định gắn nguồn; viết lại toàn bộ bằng giọng người học.</p>
+        <ol class="journal">
+          <li>
+            <h3>Phạm vi</h3>
+            <p><em>Prompt:</em> "Tìm chính sách sử dụng AI trong học tập và nghiên cứu của ĐHQGHN hoặc trường thành viên. Phân biệt văn bản gốc với tin báo. Nếu không có quy chế toàn hệ thống, hãy nói rõ."</p>
+            <p><em>Đầu ra &amp; xử lý:</em> đầu ra có xu hướng "làm đầy", liệt kê mượt các trường và dễ trượt sang quy định NEU hoặc ĐHQG-HCM như thể đó là ĐHQGHN. Giữ khung ba lớp (quốc gia / thành viên / khoảng trống), loại mọi khẳng định "ĐHQGHN quy định rằng…" khi không có văn bản. Đây là chỉnh sửa quan trọng nhất của bài.</p>
+          </li>
+          <li>
+            <h3>Đối chiếu</h3>
+            <p><em>Prompt:</em> "Đối chiếu Thông tư 49/2026/TT-BGDĐT với quy định HSB, Trường Đại học Việt Nhật, ĐHNN, ĐHGD. Đừng gộp thành một chính sách ĐHQGHN."</p>
+            <p><em>Đầu ra &amp; xử lý:</em> hữu ích khi tách đơn vị thành viên, nhưng các ngưỡng 25% tương đồng và 90% nghi AI đi qua báo cáo thứ cấp. Ghi rõ nguồn từ cổng HSB / tin tổng hợp, không mở được PDF gốc trong phiên làm việc này; không biến ngưỡng của một trường thành "chuẩn ĐHQGHN".</p>
+          </li>
+          <li>
+            <h3>Phản biện</h3>
+            <p><em>Prompt:</em> "Chỉ ra chỗ AI dễ phóng đại (ngưỡng Turnitin, 6 hành vi vi phạm). Cái gì là diễn giải báo chí, cái gì nên giữ ở mức thận trọng?"</p>
+            <p><em>Đầu ra &amp; xử lý:</em> đúng hướng: máy dò AI có dương tính giả; không công bố khi bị yêu cầu mới là vi phạm, chứ không phải mọi lần dùng đều phải khai trên mọi nền tảng. Giữ ý này, viết lại ngắn hơn và gắn với rubric bắt buộc ghi prompt và đầu ra.</p>
+          </li>
+          <li>
+            <h3>Sản phẩm phụ</h3>
+            <p><em>Prompt:</em> "Thiết kế infographic một trang, tiếng Việt, về sử dụng AI có trách nhiệm trong học thuật, bám 5–7 nguyên tắc, có vùng được / cẩn trọng / cấm."</p>
+            <p><em>Đầu ra &amp; xử lý:</em> dùng như sản phẩm minh họa sau khi người học chốt nội dung sáu nguyên tắc và ba vùng ranh giới. Hình không thay thế lập luận trong báo cáo.</p>
+          </li>
+        </ol>
+        <p class="muted-on-dark" style="margin-block-start: var(--space-4);"><strong>Phần người học tự viết:</strong> nhận định về quản trị phân tán của ĐHQGHN; chọn nhiệm vụ tổng hợp chính sách làm thí nghiệm liêm chính; sáu nguyên tắc; kết luận về kỹ năng bị teo nếu ủy thác tư duy.</p>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="bai6-ethics">
+      <div class="container">
+        <h2 id="bai6-ethics">Ba vấn đề đạo đức</h2>
+        <div class="editorial" style="margin-block-start: var(--space-5);">
+          <div class="prose">
+            <h3 style="font-size: var(--fs-h4); margin-block-end: var(--space-2);">Hỗ trợ hợp lý hay gian lận</h3>
+            <p>Hỗ trợ hợp lý là AI làm tăng khả năng hoàn thành đúng mục tiêu đề bài đo: làm rõ khái niệm, phản biện dàn ý, soi lỗi logic, gợi ý hướng tìm nguồn. Gian lận là AI thay thế đúng năng lực đang bị chấm: lập luận, tổng hợp sau khi đọc, viết bằng giọng và hiểu biết của mình.</p>
+            <p><strong>Thước đo thực dụng:</strong> sau khi tắt cửa sổ chat, có giải thích được vì sao kết luận đúng, nguồn nào chống lại kết luận và chỗ nào AI đã sai không? Nếu không, đó không còn là hỗ trợ mà là ủy thác đánh giá.</p>
+          </div>
+          <div class="prose">
+            <h3 style="font-size: var(--fs-h4); margin-block-end: var(--space-2);">Sở hữu trí tuệ và trích dẫn</h3>
+            <p>Mô hình ngôn ngữ không phải tác giả học thuật: không chịu trách nhiệm, không có ý định, đầu ra có thể dính kiến thức huấn luyện mà không truy xuất được nguồn. Không ghi AI là đồng tác giả; ghi chú phương pháp (công cụ, ngày, mục đích, mức độ chỉnh sửa); trích nguyên gốc mọi ý tưởng lấy từ tài liệu người thật; không dán đề thi, dữ liệu chưa công bố, thông tin cá nhân hay tài liệu nội bộ vào prompt.</p>
+            <p><strong>Trích dẫn giả</strong> là vi phạm đặc thù của AI: bài trông học thuật vì đầy ngoặc vuông nhưng tài liệu không tồn tại — không nhẹ hơn đạo văn.</p>
+          </div>
+          <div class="prose">
+            <h3 style="font-size: var(--fs-h4); margin-block-end: var(--space-2);">Tác động tới học tập và kỹ năng</h3>
+            <p>Lợi ích thật: giảm rào cản ngôn ngữ, có đối thoại phản biện lúc 2 giờ sáng, nhìn dàn ý từ góc khác. Chi phí thật: nếu dùng AI để khỏi đọc văn bản gốc và khỏi viết nháp, kỹ năng tóm tắt, kiên nhẫn với tài liệu khó và giọng văn riêng sẽ mòn.</p>
+            <p>Liêm chính không chỉ là "không bị bắt" mà là điều kiện để tín chỉ còn nghĩa là năng lực. Thông tư 49 nhấn trách nhiệm cá nhân đúng vì nhà trường không thể đứng giữa mọi prompt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="bai6-principles">
+      <div class="container">
+        <h2 id="bai6-principles">Bộ sáu nguyên tắc cá nhân</h2>
+        <ol class="principles">
+          <li><h3>Đọc luật chơi trước</h3><p>Mở rubric, đề bài, quy chế đơn vị thành viên. Không suy từ thói quen của bạn cùng lớp hay quy định trường khác.</p></li>
+          <li><h3>Tư duy trước, AI sau</h3><p>Tự viết câu hỏi, luận điểm, dàn ý tối thiểu. AI chỉ vào sau để phản biện hoặc làm rõ — không để AI chọn hộ đề bài nghĩ gì.</p></li>
+          <li><h3>Không tin nguồn do mô hình đưa</h3><p>Chỉ trích tài liệu mở được. Số quyết định, ngày ban hành, ngưỡng phần trăm phải có đầu trang tin/cổng trường; không có thì nói "chưa kiểm chứng".</p></li>
+          <li><h3>Công bố minh bạch</h3><p>Ghi công cụ, ngày, việc AI làm, việc mình viết lại. Nhật ký prompt là chuẩn tối thiểu, không phải thủ tục thừa.</p></li>
+          <li><h3>Bảo vệ dữ liệu và đề bài</h3><p>Không đưa thông tin cá nhân, dữ liệu nghiên cứu chưa công bố, đề kiểm tra hay tài liệu nội bộ vào công cụ bên thứ ba.</p></li>
+          <li><h3>Chịu trách nhiệm phần cuối</h3><p>Sai do AI vẫn là sai của người nộp. AI không phải đồng tác giả. Nếu không giải thích được bài khi giảng viên hỏi, đừng nộp.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="bai6-infographic">
+      <div class="container">
+        <h2 id="bai6-infographic">Infographic · bản nén trực quan</h2>
+        <figure class="infographic" data-gallery>
+          <img src="assets/bai6/74f2725ee92969d3e957952327e840f028f6052a.png" width="2666" height="1500" loading="lazy" alt="Infographic Sử dụng AI có trách nhiệm trong học thuật: ba vùng ranh giới, sáu nguyên tắc và quy trình năm bước" data-full="assets/bai6/74f2725ee92969d3e957952327e840f028f6052a.png" data-caption="Infographic · Sử dụng AI có trách nhiệm trong học thuật">
+          <figcaption>Infographic "Sử dụng AI có trách nhiệm trong học thuật": ba vùng ranh giới, sáu nguyên tắc và quy trình năm bước — bản nén trực quan của mục 4–5, không bổ sung quy tắc mới.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--paper" style="padding-top: var(--space-7);" aria-labelledby="bai6-conclusion">
+      <div class="container editorial">
+        <div><h2 id="bai6-conclusion">Kết luận &amp; tài liệu tham khảo</h2></div>
+        <div class="prose">
+          <p>Với người học ĐHQGHN năm 2026, "dùng AI có trách nhiệm" không chờ một quy chế duy nhất từ Ban Giám đốc. Khung cứng đã có ở Thông tư 49; phần mềm nằm ở từng trường thành viên; phần quyết định năng lực nằm ở thói quen kiểm chứng và công bố. Bài tập này cố tình dùng AI để viết về AI, rồi từ chối những chỗ AI viết cho có — không phải không dùng công cụ, mà dùng rồi vẫn còn là người học.</p>
+          <p>Tài liệu dưới đây được dẫn theo báo cáo gốc; các ngưỡng và số quyết định thuộc nguồn thứ cấp được ghi rõ trong nhật ký ở trên.</p>
+        </div>
+      </div>
+      <div class="container">
+        <ol class="source-list">
+          <li>Bộ GDĐT. Thông tư 49/2026/TT-BGDĐT (hiệu lực 15/8/2026). Dẫn theo MST.gov.vn; Dân trí; Tuổi Trẻ, 7–8/2026.</li>
+          <li>HSB — ĐHQGHN. QĐ 62/QĐ-QT&amp;KD-DBCL, 13/01/2025. Cổng HSB, Academic Integrity.</li>
+          <li>Trường ĐH Việt Nhật — ĐHQGHN. QĐ 1663/QĐ-ĐHVN, 19/12/2025 (cổng trường).</li>
+          <li>kiemtratailieu.vn — quy định AI trong luận văn, có ĐHNN — ĐHQGHN (2023).</li>
+          <li>Người Đưa Tin, 24/10/2026. USSH — ĐHQGHN và lạm dụng AI.</li>
+          <li>giaoduc.net.vn — ứng phó đạo văn/AI, có Trường ĐH Giáo dục — ĐHQGHN.</li>
+          <li>Khoa CNTT — ĐH Kinh tế Quốc dân. Hướng dẫn AI và liêm chính (đối sánh).</li>
+          <li>Anthropic. Claude Sonnet 5.5. Công cụ hỗ trợ; không phải đồng tác giả.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="pager" aria-label="Điều hướng bài tập">
+        <a href="bai5.html">← Bài trước: Sáng tạo nội dung với AI</a>
+        <a href="summary.html">Đi tới Tổng kết →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><p class="site-footer__name">Trần Ngọc Yến</p><p>MSSV 25032852 · K70 Văn học B</p></div>
+        <nav class="site-footer__links" aria-label="Điều hướng chân trang">
+          <a href="index.html">Giới thiệu</a><a href="projects.html">Dự án</a><a href="summary.html">Tổng kết</a>
+          <a href="https://github.com/Tran-Ngoc-Yen/Portfolio_NhapMonCongNgheSo" target="_blank" rel="noopener">Kho mã nguồn</a>
+        </nav>
+      </div>
+      <p class="site-footer__note">Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo · Nội dung biên tập từ sáu báo cáo gốc của sinh viên.</p>
+    </div>
+  </footer>
+<dialog id="lightbox" aria-label="Xem ảnh minh chứng phóng to">
+    <div class="lb-bar">
+      <span id="lb-count" class="meta muted-on-dark"></span>
+      <div class="lb-actions">
+        <button type="button" class="btn btn-outline" id="lb-prev" aria-label="Ảnh trước">←</button>
+        <button type="button" class="btn btn-outline" id="lb-next" aria-label="Ảnh tiếp">→</button>
+        <button type="button" class="btn btn-outline" id="lb-close" aria-label="Đóng ảnh">Đóng</button>
+      </div>
+    </div>
+    <img id="lb-img" alt="">
+    <p id="lb-caption" class="meta muted-on-dark"></p>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

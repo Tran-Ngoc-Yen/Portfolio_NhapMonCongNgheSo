@@ -1,49 +1,318 @@
-<!DOCTYPE html>
-<html lang="vi">
+<!doctype html>
+<html lang="vi" data-page="home">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio cá nhân | Trần Ngọc Yên</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trần Ngọc Yến — Portfolio Kỹ thuật số</title>
+  <meta name="description" content="Portfolio kỹ thuật số của Trần Ngọc Yến (MSSV 25032852, K70 Văn học B): sáu bài tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+Display:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Milestone 2 — Home / About */
+    .home-hero { padding-block: clamp(var(--space-8), 10vw, var(--space-10)) var(--space-8); }
+    .home-hero__title { margin-block: var(--space-5) var(--space-4); }
+    .home-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-6); }
+    .hero-work {
+      position: relative;
+      background: var(--color-surface);
+      color: var(--color-text);
+      padding: var(--inset);
+      border-top: 1px solid var(--pass-rose);
+    }
+    .hero-work img { inline-size: 100%; block-size: auto; }
+    .hero-work figcaption {
+      margin-block-start: var(--space-4);
+      padding-block-start: var(--space-3);
+      border-top: 1px solid var(--color-border-on-paper);
+      font-size: var(--fs-meta);
+      color: var(--color-text-muted);
+    }
+
+    .interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      list-style: none;
+      margin-block-start: var(--space-5);
+    }
+    .interests li {
+      font-family: var(--serif);
+      font-size: var(--fs-h3);
+      color: var(--color-text-on-dark-muted);
+      padding-inline-end: var(--space-5);
+      border-inline-end: 1px solid var(--rule-dark);
+    }
+    .section--paper .interests li {
+      color: var(--color-text);
+      border-inline-end-color: var(--color-border-on-paper);
+    }
+
+    .objectives {
+      list-style: none;
+      counter-reset: objective;
+      display: grid;
+      gap: 0;
+      margin-block-start: var(--space-6);
+      border-top: 1px solid var(--rule-light);
+    }
+    .objectives li {
+      counter-increment: objective;
+      display: grid;
+      grid-template-columns: 3ch 1fr;
+      gap: var(--space-4);
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .objectives li::before {
+      content: counter(objective, lower-alpha) '.';
+      font-family: var(--serif);
+      color: var(--color-text-muted);
+    }
+    .objectives strong { display: block; font-weight: 600; }
+    .section--soft .objectives li::before,
+    .section--soft .objectives span { color: var(--color-text-on-dark-muted); }
+
+    .featured-list {
+      list-style: none;
+      margin-block-start: var(--space-6);
+      border-top: 1px solid var(--rule-dark);
+    }
+    .featured-list li { border-bottom: 1px solid var(--rule-dark); }
+    .featured-item {
+      display: grid;
+      grid-template-columns: 4px 3ch 1fr auto;
+      gap: var(--space-4);
+      align-items: center;
+      padding-block: var(--space-5);
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .featured-item::before {
+      content: '';
+      grid-row: 1;
+      grid-column: 1;
+      align-self: stretch;
+      background: var(--item-pass, var(--pass-amber));
+    }
+    .featured-item__num { color: var(--color-text-on-dark-muted); font-size: var(--fs-meta); }
+    .featured-item__title { font-family: var(--serif); font-size: var(--fs-h3); color: var(--color-text-on-dark); }
+    .featured-item__desc { color: var(--color-text-on-dark-muted); font-size: var(--fs-small); margin-block-start: var(--space-1); }
+    .featured-item__meta { color: var(--color-text-on-dark-muted); font-size: var(--fs-meta); white-space: nowrap; }
+    .featured-item:hover { background: rgba(234, 227, 214, 0.04); }
+    .featured-item:hover .featured-item__title { color: var(--item-pass, var(--pass-amber)); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5);
+      margin-block-start: var(--space-6);
+    }
+    .stat { }
+    .stat__value {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1;
+      color: var(--color-text-on-dark);
+      display: block;
+    }
+    .stat__label { font-size: var(--fs-meta); color: var(--color-text-on-dark-muted); margin-block-start: var(--space-2); display: block; }
+
+    @media (max-width: 767px) {
+      .featured-item { grid-template-columns: 4px 1fr; gap: var(--space-3); }
+      .featured-item__num { display: none; }
+      .featured-item__meta { grid-column: 2; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .interests li { font-size: 1.2rem; }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="index.html">Portfolio</a>
-      <a href="index.html">Giới thiệu</a>
-      <a href="projects.html">Dự án</a>
+  <a class="skip-link" href="#main">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__start">
+        <a class="site-brand" href="index.html"><span>Trần Ngọc Yến</span><span class="site-brand__id">25032852</span></a>
+      </div>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="site-nav__link" href="index.html" aria-current="page">Giới thiệu</a>
+        <div class="nav-dropdown">
+          <button class="site-nav__link nav-dropdown__trigger" type="button" aria-expanded="false" aria-controls="nav-dropdown-list">Dự án <svg class="nav-dropdown__chevron" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <div class="nav-dropdown__menu" id="nav-dropdown-list">
+            <a href="projects.html">Tổng quan sáu bản in</a>
+            <span class="nav-dropdown__sep" aria-hidden="true"></span>
+            <a href="bai1.html"><i style="--dot:var(--pass-blue)"></i>Bài 1 · Thiết bị ngoại vi</a>
+            <a href="bai2.html"><i style="--dot:var(--pass-rose)"></i>Bài 2 · Khai thác dữ liệu</a>
+            <a href="bai3.html"><i style="--dot:var(--pass-amber)"></i>Bài 3 · Viết prompt</a>
+            <a href="bai4.html"><i style="--dot:var(--pass-violet)"></i>Bài 4 · Hợp tác trực tuyến</a>
+            <a href="bai5.html"><i style="--dot:var(--pass-moss)"></i>Bài 5 · Nội dung với AI</a>
+            <a href="bai6.html"><i style="--dot:var(--pass-clay)"></i>Bài 6 · Liêm chính học thuật</a>
+          </div>
+        </div>
+        <a class="site-nav__link" href="summary.html">Tổng kết</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    </div>
+    <div class="container nav-panel" id="nav-panel" hidden>
+      <a href="index.html" aria-current="page">Giới thiệu</a>
+      <a href="projects.html">Tổng quan Dự án</a>
+      <a href="bai1.html">Bài 1 · Thiết bị ngoại vi</a>
+      <a href="bai2.html">Bài 2 · Khai thác dữ liệu</a>
+      <a href="bai3.html">Bài 3 · Viết prompt</a>
+      <a href="bai4.html">Bài 4 · Hợp tác trực tuyến</a>
+      <a href="bai5.html">Bài 5 · Nội dung với AI</a>
+      <a href="bai6.html">Bài 6 · Liêm chính học thuật</a>
       <a href="summary.html">Tổng kết</a>
-    </nav>
+    </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Xin chào, mình là Trần Ngọc Yên</h1>
-      <p>MSSV: 25032852 · Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
+  <div id="page-veil" aria-hidden="true"></div>
+
+
+  <main id="main">
+    <!-- 1. Hero (Taste: library) -->
+    <section class="section section--dark home-hero" aria-labelledby="home-title">
+      <div class="container editorial">
+        <div class="reveal">
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Portfolio kỹ thuật số</span>
+            <span aria-hidden="true">/</span>
+            <span>K70 Văn học B</span>
+          </nav>
+          <h1 id="home-title" class="home-hero__title">Trần Ngọc Yến</h1>
+          <p class="lead muted-on-dark">Sinh viên ngành Văn học, MSSV 25032852. Thích hoa, đọc sách, ngoại ngữ và một chút gothic nhẹ, nên nhìn công nghệ số như một văn bản cần đọc kỹ trước khi tin.</p>
+          <div class="home-hero__actions">
+            <a class="btn btn-ink" href="projects.html">Xem sáu bài</a>
+            <a class="btn btn-outline" href="#ve-ban-than">Về bản thân</a>
+          </div>
+        </div>
+        <figure class="hero-work reveal" style="--reveal-delay: 70ms;">
+          <img src="assets/bai6/74f2725ee92969d3e957952327e840f028f6052a.png" width="2666" height="1500" alt="Infographic về sử dụng AI có trách nhiệm trong học tập và nghiên cứu, trích từ báo cáo Bài 6 của Trần Ngọc Yến">
+          <figcaption>Infographic Bài 6 · Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section>
-      <h2>Về bản thân</h2>
-      <p>Thêm thông tin ngắn gọn về họ tên, ngành học và sở thích của bạn tại đây.</p>
+    <!-- 2. Về bản thân -->
+    <section class="section section--paper" id="ve-ban-than" aria-labelledby="about-title">
+      <div class="container editorial">
+        <div>
+          <h2 id="about-title">Về bản thân</h2>
+        </div>
+        <div class="prose">
+          <p>Mình là Trần Ngọc Yến, sinh viên K70 Văn học B, MSSV 25032852. Môn học này là lần đầu mình hệ thống hóa những thao tác số rời rạc thành một chuỗi có thể kể lại được: từ cách đặt tên một tệp, kiểm tra một nguồn, cho đến cách viết câu hỏi với AI mà vẫn giữ được trách nhiệm của người học.</p>
+          <p>Ngoài giờ đọc văn bản, mình thích hoa, sách, ngoại ngữ và gu thẩm mỹ gothic nhẹ: tối, tĩnh, có lớp lang, không cần phô trương. Chính gu ấy dẫn mình tới cách trình bày Portfolio này như một tập bản in tay, nơi mỗi bài tập là một lần phối màu riêng.</p>
+          <ul class="interests" aria-label="Sở thích">
+            <li>Hoa</li>
+            <li>Đọc sách</li>
+            <li>Ngoại ngữ</li>
+            <li>Gothic nhẹ</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Mục tiêu học tập</h2>
-      <p>Thêm mục tiêu học tập và định hướng phát triển cá nhân của bạn tại đây.</p>
+    <!-- 3. Mục tiêu học tập -->
+    <section class="section section--soft" aria-labelledby="goals-title">
+      <div class="container">
+        <div class="editorial">
+          <div><h2 id="goals-title">Mục tiêu học tập</h2></div>
+          <p class="lead muted-on-dark">Đi qua sáu bài tập để nắm một chuỗi năng lực số, từ tổ chức dữ liệu đến trách nhiệm khi dùng trí tuệ nhân tạo.</p>
+        </div>
+        <ol class="objectives">
+          <li><div><strong>Tổ chức tệp và thư mục</strong><span>Thiết lập cấu trúc lưu trữ rõ ràng và quy tắc đặt tên nhất quán.</span></div></li>
+          <li><div><strong>Tìm kiếm và đánh giá thông tin học thuật</strong><span>Phân biệt nguồn đáng tin bằng thang tiêu chí cụ thể trước khi trích dẫn.</span></div></li>
+          <li><div><strong>Viết prompt hiệu quả</strong><span>Đối chiếu ba cấp độ ràng buộc để hiểu cách AI phản hồi và cách kiểm chứng đầu ra.</span></div></li>
+          <li><div><strong>Hợp tác trực tuyến</strong><span>Dùng Trello, Docs, Drive và Chat để điều phối tiến độ nhóm.</span></div></li>
+          <li><div><strong>Sáng tạo nội dung số với AI</strong><span>Xây nội dung giới thiệu số hóa hoa văn thổ cẩm H’Mông có trách nhiệm.</span></div></li>
+          <li><div><strong>Dùng AI có trách nhiệm</strong><span>Đối chiếu chính sách, ghi nhật ký prompt và xây bộ nguyên tắc cá nhân.</span></div></li>
+        </ol>
+      </div>
     </section>
 
-    <section>
-      <h2>Mục tiêu của Portfolio này</h2>
-      <ul>
-        <li>Thể hiện các kỹ năng số đã học qua 6 bài tập thành phần.</li>
-        <li>Lưu trữ sản phẩm cá nhân để dễ dàng truy cập và chia sẻ.</li>
-      </ul>
-      <p><a class="button" href="projects.html">Xem các bài tập →</a></p>
+    <!-- 4. Định hướng phát triển -->
+    <section class="section section--dark" aria-labelledby="direction-title">
+      <div class="container editorial reveal">
+        <div><h2 id="direction-title">Định hướng phát triển</h2></div>
+        <div class="prose muted-on-dark">
+          <p>Giữ năng lực đọc, viết và phản biện làm gốc, dùng công cụ số để mở rộng cách kể chuyện và lưu trữ tri thức văn hóa. Với nền tảng Văn học, mình muốn sau này tiếp tục dùng website cá nhân để ghi chép sách đã đọc, tư liệu văn học và những chủ đề về hoa hay văn hóa bản địa, theo cách gọn gàng và có dấu ấn riêng.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Mục tiêu Portfolio -->
+    <section class="section section--paper" aria-labelledby="purpose-title">
+      <div class="container editorial">
+        <div><h2 id="purpose-title">Mục tiêu của Portfolio này</h2></div>
+        <div class="prose">
+          <p>Trang này tập hợp đầy đủ sáu bài tập thành phần của môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, để thầy xem được cả sản phẩm cuối cùng lẫn quá trình làm ra nó: mục tiêu, thao tác, công cụ, minh chứng và bài học rút ra.</p>
+          <p>Portfolio được xây bằng HTML, CSS và JavaScript tĩnh, lưu trên GitHub Pages với một đường dẫn ổn định, không phụ thuộc bản dùng thử có hạn hay tài khoản thanh toán. Nội dung và tệp gốc vì thế luôn do mình trực tiếp kiểm soát.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Featured Work -->
+    <section class="section section--dark" aria-labelledby="featured-title">
+      <div class="container">
+        <h2 id="featured-title">Sáu bản in trong Portfolio</h2>
+        <p class="muted-on-dark" style="margin-block-start: var(--space-3);">Mỗi bài mở sang một trang riêng, kèm báo cáo PDF gốc và ảnh minh chứng.</p>
+        <ul class="featured-list">
+          <li><a class="featured-item" href="bai1.html" style="--item-pass: var(--pass-blue);"><span class="featured-item__num">B1</span><span><span class="featured-item__title">Máy tính và các thiết bị ngoại vi</span><span class="featured-item__desc">Cấu trúc thư mục, thao tác với tệp trên File Explorer</span></span><span class="featured-item__meta">13 ảnh · 6 trang</span></a></li>
+          <li><a class="featured-item" href="bai2.html" style="--item-pass: var(--pass-rose);"><span class="featured-item__num">B2</span><span><span class="featured-item__title">Khai thác dữ liệu và thông tin</span><span class="featured-item__desc">Đánh giá độ tin cậy mười nguồn về cái chết trong văn học</span></span><span class="featured-item__meta">10 nguồn · 2 trang</span></a></li>
+          <li><a class="featured-item" href="bai3.html" style="--item-pass: var(--pass-amber);"><span class="featured-item__num">B3</span><span><span class="featured-item__title">Tổng quan về trí tuệ nhân tạo</span><span class="featured-item__desc">So sánh ba cấp độ prompt cho ba tác vụ học tập</span></span><span class="featured-item__meta">8 ảnh · 6 trang</span></a></li>
+          <li><a class="featured-item" href="bai4.html" style="--item-pass: var(--pass-violet);"><span class="featured-item__num">B4</span><span><span class="featured-item__title">Giao tiếp và hợp tác trong môi trường số</span><span class="featured-item__desc">Điều phối nhóm qua Trello, Docs, Drive và Chat</span></span><span class="featured-item__meta">9 ảnh · 9 trang</span></a></li>
+          <li><a class="featured-item" href="bai5.html" style="--item-pass: var(--pass-moss);"><span class="featured-item__num">B5</span><span><span class="featured-item__title">Sáng tạo nội dung số</span><span class="featured-item__desc">Bài viết về số hóa hoa văn thổ cẩm H’Mông với AI</span></span><span class="featured-item__meta">5 ảnh · 6 trang</span></a></li>
+          <li><a class="featured-item" href="bai6.html" style="--item-pass: var(--pass-clay);"><span class="featured-item__num">B6</span><span><span class="featured-item__title">An toàn và liêm chính học thuật</span><span class="featured-item__desc">Chính sách, nhật ký prompt và sáu nguyên tắc cá nhân</span></span><span class="featured-item__meta">Infographic · 11 trang</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Project Statistics (số kiểm chứng được) -->
+    <section class="section section--soft" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 id="stats-title">Con số của tập bản in</h2>
+        <div class="stats">
+          <div class="stat"><span class="stat__value">6</span><span class="stat__label">Bài tập hoàn thành</span></div>
+          <div class="stat"><span class="stat__value">36</span><span class="stat__label">Ảnh minh chứng đã trưng bày</span></div>
+          <div class="stat"><span class="stat__value">10</span><span class="stat__label">Nguồn học thuật được đánh giá</span></div>
+          <div class="stat"><span class="stat__value">6</span><span class="stat__label">Nguyên tắc dùng AI có trách nhiệm</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Lối vào & tín hiệu -->
+    <section class="section section--dark" aria-labelledby="next-title">
+      <div class="container editorial">
+        <div>
+          <h2 id="next-title">Tiếp tục đọc</h2>
+          <p class="muted-on-dark" style="margin-block-start: var(--space-3);">Mở trang Dự án để xem mục lục sáu bài và tải các báo cáo gốc, hoặc đọc trang Tổng kết cho cảm nhận và bài học sau dự án.</p>
+        </div>
+        <div class="home-hero__actions" style="margin-block-start: 0;">
+          <a class="btn btn-ink" href="projects.html">Xem sáu bài</a>
+          <a class="btn btn-outline" href="summary.html">Đọc Tổng kết</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© Trần Ngọc Yên · Portfolio Nhập môn Công nghệ số</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__name">Trần Ngọc Yến</p>
+          <p>MSSV 25032852 · K70 Văn học B</p>
+        </div>
+        <nav class="site-footer__links" aria-label="Điều hướng chân trang">
+          <a href="index.html">Giới thiệu</a>
+          <a href="projects.html">Dự án</a>
+          <a href="summary.html">Tổng kết</a>
+          <a href="https://github.com/Tran-Ngoc-Yen/Portfolio_NhapMonCongNgheSo" target="_blank" rel="noopener">Kho mã nguồn</a>
+        </nav>
+      </div>
+      <p class="site-footer__note">Portfolio môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo · Nội dung biên tập từ sáu báo cáo gốc của sinh viên.</p>
+    </div>
   </footer>
+<script src="app.js" defer></script>
 </body>
 </html>
