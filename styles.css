@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Moonlit Screenprint — Foundation / Design System v1
    Trần Ngọc Yến · Digital Portfolio
    Static HTML/CSS/Vanilla JS · GitHub Pages
@@ -290,7 +290,7 @@ table { border-collapse: collapse; }
   justify-content: space-between;
   gap: var(--space-5);
   min-block-size: var(--nav-h);
-  padding-inline-start: calc(var(--gutter) + 48px);
+  padding-inline-start: calc(var(--gutter) + 80px);
 }
 .site-header__start {
   display: flex;
@@ -309,7 +309,7 @@ table { border-collapse: collapse; }
 }
 .nav-back {
   position: absolute;
-  inset-inline-start: calc(var(--gutter) - 48px);
+  inset-inline-start: calc(var(--gutter) + 36px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
